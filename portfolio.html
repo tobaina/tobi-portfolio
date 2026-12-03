@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tobi Aina Portfolio</title>
+<meta name="description" content="Tobi Aina. Digital communications, systems and automation. Operations CRM, automated workflows, websites and content production.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tobi.getpolisha.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tobi Aina Portfolio">
+<meta property="og:description" content="Tobi Aina. Digital communications, systems and automation. Operations CRM, automated workflows, websites and content production.">
+<meta property="og:url" content="https://tobi.getpolisha.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tobi Aina Portfolio">
+<meta name="twitter:description" content="Tobi Aina. Digital communications, systems and automation. Operations CRM, automated workflows, websites and content production.">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Polisha Systems design language: IBM Plex, the brand blue, the 72px hero grid
+   under a white wash, radii 8/11/17/24. One reading column with two spines: the
+   employment record, then a capability ledger that pairs each area of work with
+   where it was actually done. */
+:root {
+  --paper:#ffffff; --ice:#f4f8ff; --raise:#f7faff;
+  --ink:#0a0c10; --body:#4e5663; --muted:#687180;
+  --navy:#111d35; --blue:#1763d7; --blue-ink:#0f49a8; --blue-soft:#eaf1fe;
+  --green:#076b4d; --line:#dfe4ec; --grid-line:#edf0f5;
+  --wash-mid:rgba(255,255,255,.72); --wash-end:#ffffff;
+  --on-navy:#e8eefa;
+  --sans:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#0a0f1a; --ice:#111a2b; --raise:#0f1726;
+    --ink:#eef3fa; --body:#b2bfd2; --muted:#8593a8;
+    --navy:#0f1a2e; --blue:#5b9bff; --blue-ink:#8fb4ff; --blue-soft:#15243d;
+    --green:#4fc79a; --line:#22304a; --grid-line:#131f33;
+    --wash-mid:rgba(10,15,26,.72); --wash-end:#0a0f1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#0a0f1a; --ice:#111a2b; --raise:#0f1726;
+  --ink:#eef3fa; --body:#b2bfd2; --muted:#8593a8;
+  --navy:#0f1a2e; --blue:#5b9bff; --blue-ink:#8fb4ff; --blue-soft:#15243d;
+  --green:#4fc79a; --line:#22304a; --grid-line:#131f33;
+  --wash-mid:rgba(10,15,26,.72); --wash-end:#0a0f1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background: var(--paper); color: var(--body);
+  font-family: var(--sans); font-size:1rem; line-height:1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.shell {
+  width: min(1060px, 100%); margin-inline:auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1,h2,h3 { color: var(--ink); text-wrap: balance; margin:0; font-weight:700; }
+h1 { font-size: clamp(1.95rem, 5.4vw, 3.15rem); line-height:1.06; letter-spacing:-.035em; }
+h1 em { font-style:normal; color: var(--blue-ink); }
+h2 { font-size: clamp(1.3rem, 3.1vw, 1.85rem); line-height:1.16; letter-spacing:-.026em; }
+h3 { font-size:1.0625rem; line-height:1.3; letter-spacing:-.012em; font-weight:600; }
+p { margin:0; }
+a { color: var(--blue-ink); text-underline-offset:.18em; text-decoration-thickness:.06em; }
+a:focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:4px; }
+.lab {
+  font-family: var(--mono); font-size:.6875rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color: var(--muted);
+}
+
+/* hero */
+.hero {
+  position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  padding-bottom: 2.75rem; background: var(--paper);
+}
+.hero::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:72px 72px; background-position:center top;
+}
+.hero::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, transparent 0%, var(--wash-mid) 58%, var(--wash-end) 100%);
+}
+.hero .shell { position:relative; z-index:1; }
+.hero .lab { color: var(--blue-ink); }
+.hero h1 { margin:.8rem 0 0; }
+.hero .sub { margin-top:1.1rem; font-size:1.125rem; max-width:41rem; }
+.idline { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin-top:1.5rem; align-items:baseline; }
+.idline .who { font-weight:700; color:var(--ink); font-size:1rem; }
+.idline span:not(.who) { font-family:var(--mono); font-size:.8125rem; color:var(--muted); }
+
+/* figures */
+.figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; margin-top:2rem; }
+.fig { background:var(--paper); padding:1rem 1.1rem; min-width:0; }
+.fig b { display:block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:1.45rem; font-weight:600; color:var(--blue-ink); letter-spacing:-.02em; }
+.fig span { display:block; margin-top:.3rem; font-size:.875rem; line-height:1.45; color:var(--muted); }
+
+section { padding-block:3.25rem; }
+section + section { border-top:1px solid var(--line); }
+.band { background: var(--ice); }
+.shead { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.75rem; }
+
+/* experience */
+.exp { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; }
+.job { background:var(--paper); display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); }
+.job > div { padding:1.15rem 1.2rem; min-width:0; }
+.job .when { background:var(--raise); }
+.job .when b { display:block; font-size:.9375rem; color:var(--ink); font-weight:600; }
+.job .when span { display:block; margin-top:.25rem; font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+.job .what h3 { margin-bottom:.15rem; }
+.job .what .org { font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blue-ink); }
+.job ul { margin:.65rem 0 0; padding-left:1.05rem; font-size:.9375rem; }
+.job li { margin-top:.3rem; }
+@media (max-width:640px){ .job { grid-template-columns:1fr; } .job .when { padding-bottom:.5rem; } .job .what { padding-top:.6rem; } }
+
+/* work */
+.work { display:grid; gap:1rem; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:17px; padding:1.4rem; min-width:0; }
+.card .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem .75rem; }
+.card .role { font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-ink); }
+.card p { margin-top:.6rem; font-size:.9875rem; }
+.card ul { margin:.7rem 0 0; padding-left:1.05rem; font-size:.9375rem; }
+.card li { margin-top:.3rem; }
+.card .links { display:flex; flex-wrap:wrap; gap:.35rem .9rem; margin-top:.9rem; font-family:var(--mono); font-size:.8125rem; }
+.stat { display:inline-block; background:var(--blue-soft); color:var(--ink); border-radius:999px; padding:.2rem .65rem; font-family:var(--mono); font-size:.75rem; font-variant-numeric:tabular-nums; }
+.stat b { color:var(--blue-ink); font-weight:600; }
+
+/* demo */
+.demo { display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1.5rem; align-items:start; margin-top:.9rem; }
+.demo video { width:100%; max-width:100%; border-radius:17px; border:1px solid var(--line); background:#000; display:block; }
+@media (max-width:620px){ .demo { grid-template-columns:1fr; } .demo .vid { max-width:15rem; } }
+
+/* ledger */
+.ledger { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; }
+.row { background:var(--paper); display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); }
+.row > div { padding:.95rem 1.1rem; min-width:0; }
+.row .req { font-weight:600; font-size:.9375rem; color:var(--ink); background:var(--raise); }
+.row .ev { font-size:.9375rem; }
+@media (max-width:640px){ .row { grid-template-columns:1fr; } .row .req { padding-bottom:.4rem; } .row .ev { padding-top:.4rem; } }
+
+/* tools */
+.tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1.25rem; }
+.tools h3 { margin-bottom:.4rem; }
+.tools p { font-family:var(--mono); font-size:.8125rem; line-height:1.65; color:var(--body); }
+
+/* contact */
+.contact { background:var(--navy); color:var(--on-navy); border-radius:24px; padding:1.75rem; display:grid; gap:1.15rem; }
+.cgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1.1rem; }
+.cgrid div { min-width:0; }
+.cgrid .lab { display:block; margin-bottom:.25rem; color:rgba(232,238,250,.62); }
+.cgrid .val { font-family:var(--mono); font-size:.9375rem; word-break:break-word; color:#fff; }
+.cgrid a { font-family:var(--mono); font-size:.9375rem; word-break:break-word; color:#bcd4ff; }
+.contact .note { font-size:.9375rem; color:rgba(232,238,250,.9); }
+footer { padding-block:2rem 3rem; border-top:1px solid var(--line); }
+footer p { font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="shell">
+    <p class="lab">Digital communications, systems and automation</p>
+    <h1>I coordinate the <em>systems</em> an organisation runs on, and I run the channels in front of them.</h1>
+    <p class="sub">Six years of digital communications and CRM work, then three years coordinating systems, reporting and support inside larger organisations. Alongside that I design and build the kind of tools I used to request: an operations CRM in daily production use, four live websites, and automated workflows that run without anyone watching them.</p>
+    <div class="idline">
+      <span class="who">Tobi Aina</span>
+      <span>Digital Systems Coordinator, Compugen</span>
+      <span>Cambridge, Ontario</span>
+    </div>
+
+    <div class="figs">
+      <div class="fig"><b>5 hrs</b><span>of manual follow up removed each week with automated reminders and status updates</span></div>
+      <div class="fig"><b>50%</b><span>cut in weekly report preparation, from four hours to two</span></div>
+      <div class="fig"><b>20%</b><span>fewer repeat customer contacts after reworking templates and follow ups</span></div>
+      <div class="fig"><b>57.9K</b><span>followers on the Instagram account I run for Kett Automobile</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="band">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Experience</p>
+    <h2>Where the work has been done.</h2>
+  </div>
+
+  <div class="exp">
+
+    <div class="job">
+      <div class="when"><b>Sept 2025 to present</b><span>Full time</span></div>
+      <div class="what">
+        <h3>Digital Systems Coordinator</h3>
+        <p class="org">Compugen Inc.</p>
+        <ul>
+          <li>Coordinate improvements to internal digital tools, gathering requirements and turning recurring administrative problems into practical workflow changes</li>
+          <li>Maintain stakeholder records, shared documentation and reporting trackers, introducing consistent fields, ownership rules and validation checks</li>
+          <li>Build automated reminders and status updates in Power Automate, saving about five hours of manual follow up each week</li>
+          <li>Troubleshoot application access, collaboration tools and user configuration issues, escalating complex cases with clear diagnostic notes</li>
+          <li>Prepare adoption updates and user guides so colleagues understand new processes and use systems consistently</li>
+          <li>Review access permissions and information sharing practices, coordinating changes with the appropriate technical owners</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Jan 2025 to Aug 2025</b><span>Kelly Services, client Mother Parkers Tea and Coffee</span></div>
+      <div class="what">
+        <h3>Operations and Technology Coordinator</h3>
+        <p class="org">Mother Parkers Tea &amp; Coffee Inc.</p>
+        <ul>
+          <li>Supported operational reporting, shared records and everyday technology needs across administrative and manufacturing teams</li>
+          <li>Reorganised shared documentation and introduced naming conventions, clear ownership and version control</li>
+          <li>Built Excel reporting templates that cut weekly preparation from four hours to two</li>
+          <li>Helped employees resolve software, printer and account issues, and wrote straightforward instructions for recurring tasks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Sept 2024 to Dec 2024</b><span>Contract</span></div>
+      <div class="what">
+        <h3>Application Support Analyst</h3>
+        <p class="org">Flexiti Financial</p>
+        <ul>
+          <li>Investigated application and account exceptions, documenting reproducible issues and coordinating resolution with technical colleagues</li>
+          <li>Explained workarounds and progress clearly to users while protecting confidential customer information</li>
+          <li>Tested corrections and maintained reference notes so recurring problems were handled consistently</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Sept 2023 to Aug 2024</b><span>Majorel, client Stellantis Group</span></div>
+      <div class="what">
+        <h3>Customer Communications Coordinator</h3>
+        <p class="org">Stellantis Group</p>
+        <ul>
+          <li>Managed about 25 enquiries a day, adapting explanations to the customer and holding a consistent professional tone</li>
+          <li>Identified recurring questions and improved response templates and reference material</li>
+          <li>Coordinated follow ups across teams, contributing to a 20 percent reduction in repeat contacts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>July 2020 to Aug 2023</b><span>Three brands</span></div>
+      <div class="what">
+        <h3>Digital Marketing and CRM Specialist</h3>
+        <p class="org">Unity Stash</p>
+        <ul>
+          <li>Managed content calendars and customer communications across three brands, coordinating social posts, website updates and email campaigns</li>
+          <li>Produced graphics, short videos, newsletters and promotional copy, adapting format and message to each channel</li>
+          <li>Maintained website content, checking links, mobile presentation, forms and calls to action before publication</li>
+          <li>Built segmented email journeys and tested triggers, links, suppression rules and unsubscribe handling</li>
+          <li>Reviewed engagement and conversion data, and used what it showed to improve campaign timing, content and customer journeys</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Jan 2013 to June 2020</b><span>Abuja, Nigeria</span></div>
+      <div class="what">
+        <h3>Digital Communications and Operations Assistant</h3>
+        <p class="org">Kett Automobile Technologies</p>
+        <ul>
+          <li>Supported the online presence through vehicle listings, promotional content and customer enquiry coordination</li>
+          <li>Kept pricing, availability and contact information current across customer facing material</li>
+          <li>Maintained customer records and supported day to day operations</li>
+          <li>I still run the Instagram account, now at 57.9K followers across 7,820 posts</li>
+        </ul>
+        <p class="links"><a href="https://instagram.com/kettautomobile">@kettautomobile</a></p>
+      </div>
+    </div>
+
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Built alongside</p>
+    <h2>Things that are live, with real users on them.</h2>
+  </div>
+
+  <div class="work">
+
+    <article class="card">
+      <div class="top"><h3>Aidrr Operations CRM</h3><span class="role">Designed, built and operate</span></div>
+      <p>The system a distributed service team runs on, end to end. Not a prototype. Representatives, clients and admins work in it every day.</p>
+      <ul>
+        <li>Three separate portals with role based access, so each group sees only its own work</li>
+        <li>Intake through to outcome in one pipeline, with approvals, assignment and capacity planning</li>
+        <li>Automated reminders, follow ups, nudges and weekly quality reviews, all on schedules</li>
+        <li>Audit trails and exception handling, because the data has to be defensible</li>
+      </ul>
+      <p style="margin-top:.8rem"><span class="stat"><b>85</b> tables</span> <span class="stat"><b>204</b> migrations</span> <span class="stat"><b>3</b> portals</span></p>
+      <p class="links"><a href="https://aidrr.com">aidrr.com</a></p>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>Polisha Systems</h3><span class="role">Design and build</span></div>
+      <p>The name I work under on build projects: business systems, client and staff portals, dashboards, automation and the websites in front of them, for small and mid size organisations in Canada and Nigeria.</p>
+      <ul>
+        <li>Live event operation for a crowd of roughly 20,000 people, used by 103 volunteers with zero lost taps while about 30,000 people watched the live page</li>
+        <li>Two web products built and shipped end to end, including sign up, a free tier, payments and delivery</li>
+      </ul>
+      <p class="links"><a href="https://systems.getpolisha.com">systems.getpolisha.com</a> <a href="https://getpolisha.com">getpolisha.com</a> <a href="https://verdict.getpolisha.com">verdict.getpolisha.com</a></p>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>PayTrakr</h3><span class="role">Product, build and launch content</span></div>
+      <p>A budgeting app you talk to. Log spending by voice, never miss a bill, know what is safe to spend. I am building the product and running the launch channel at the same time.</p>
+      <div class="demo">
+        <div class="vid">
+          <video controls preload="metadata" playsinline poster="/assets/paytrakr-poster.jpg" aria-label="PayTrakr demo, showing where the money went">
+            <source src="/assets/paytrakr-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <p class="lab">Product demo, made in house</p>
+          <p style="margin-top:.5rem">Script, screen capture, edit and captions. One of the pieces running on the launch account ahead of the 01.01.27 release.</p>
+          <p style="margin-top:.8rem"><span class="stat"><b>11</b> posts</span> <span class="stat"><b>506</b> profile views, 30 days</span></p>
+          <p class="links"><a href="https://paytrakr.com">paytrakr.com</a> <a href="https://instagram.com/paytrakrapp">@paytrakrapp</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>Fireside Tales and Behind the Badge</h3><span class="role">Content production and analytics</span></div>
+      <p>Two YouTube channels I produce and publish on a fixed schedule. Fireside Tales is animated African folktales, long episodes three times a week plus a daily Short. Behind the Badge is football stories, a full video and a Short every day.</p>
+      <ul>
+        <li>Planning, scripting, animation and voice, through to upload, thumbnails, captions and scheduling</li>
+        <li>Community management: replies, pinned comments and engagement on every post</li>
+        <li>Weekly analytics against set targets for click through rate and retention, with named changes for the next run, not just a number dump</li>
+      </ul>
+    </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Capabilities</p>
+    <h2>What I cover, and where I have done it.</h2>
+  </div>
+
+  <div class="ledger">
+    <div class="row"><div class="req">Digital communication strategy</div><div class="ev">Three years running content calendars and customer communications across three brands at Unity Stash, coordinating social, website and email together rather than as separate channels. I plan and run the same way now for two YouTube channels and a company page.</div></div>
+    <div class="row"><div class="req">Social media, content calendars and engagement</div><div class="ev">Three brands at Unity Stash. Today, Instagram for Kett Automobile at 57.9K followers, Instagram for PayTrakr, and two YouTube channels. Calendars are written ahead, and engagement is part of the job, not an afterthought.</div></div>
+    <div class="row"><div class="req">Graphics, video, newsletters and promotional material</div><div class="ev">Graphics, short video, newsletters and promotional copy at Unity Stash, adapted per channel. Since then: 2D animated episodes, kinetic text video with narration, a product demo with captions, and a locked carousel template so every deck looks like the same organisation made it.</div></div>
+    <div class="row"><div class="req">Website management and updates</div><div class="ev">At Unity Stash I maintained website content and checked links, mobile presentation, forms and calls to action before anything went live. I now build and deploy four production sites myself: getpolisha.com, verdict.getpolisha.com, systems.getpolisha.com and paytrakr.com, with domains, DNS and certificates handled by me.</div></div>
+    <div class="row"><div class="req">CRM systems and stakeholder databases</div><div class="ev">CRM work at Unity Stash, and stakeholder records at Compugen where I introduced consistent fields, ownership rules and validation checks. I also designed the data model for the Aidrr Operations CRM: 85 tables, 204 production migrations, role based access and audit trails.</div></div>
+    <div class="row"><div class="req">Email marketing, campaigns and communication automation</div><div class="ev">Segmented email journeys at Unity Stash, with triggers, links, suppression rules and unsubscribe handling all tested before launch. Automated reminders and status updates in Power Automate at Compugen, saving about five hours of manual follow up a week.</div></div>
+    <div class="row"><div class="req">Google Workspace and organisational digital tools</div><div class="ev">At Compugen I troubleshoot collaboration tools and user configuration and write the adoption guides that go with them. Day to day across Google Workspace, Drive and Calendar, Microsoft 365 and Power Automate, Slack, Notion and GitHub.</div></div>
+    <div class="row"><div class="req">IT support and technology coordination</div><div class="ev">Application support at Flexiti Financial, reproducing issues and coordinating fixes. Software, printer and account support at Mother Parkers. Access and configuration troubleshooting at Compugen, with clear diagnostic notes on anything escalated. On my own systems I traced a silent payment webhook failure, fixed it, then built a watchdog so that class of failure cannot go unnoticed again.</div></div>
+    <div class="row"><div class="req">Digital workflows and automation</div><div class="ev">Power Automate reminders and status updates at Compugen. Excel reporting templates at Mother Parkers that halved weekly preparation. Zapier for connecting tools, and scheduled jobs for work that has to happen whether or not anyone is at a desk: inbound sweeps, reminders, weekly reviews and a full daily build and deploy pipeline.</div></div>
+    <div class="row"><div class="req">Performance monitoring and analytics reporting</div><div class="ev">Engagement and conversion review at Unity Stash, used to change campaign timing and content. A 20 percent reduction in repeat contacts at Stellantis after I reworked templates and follow ups. Weekly YouTube analytics judged against explicit targets for click through rate and retention, naming the exact moment viewers leave and what to change.</div></div>
+    <div class="row"><div class="req">Data management, cybersecurity and digital governance</div><div class="ev">At Compugen I review access permissions and information sharing practices and coordinate changes with the right technical owners. At Flexiti I handled confidential customer information under support conditions. On systems I build: role based access, audit trails, deployment protection, secrets kept out of code and email authentication maintained properly.</div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Tools</p>
+    <h2>What I work in.</h2>
+  </div>
+  <div class="tools">
+    <div><h3>Workplace</h3><p>Google Workspace, Microsoft 365, Power Automate, Excel, Slack, Notion</p></div>
+    <div><h3>Automation</h3><p>Power Automate, Zapier, scheduled jobs, webhooks, Resend, API integrations</p></div>
+    <div><h3>Systems and data</h3><p>Supabase, PostgreSQL, Next.js, TypeScript, Vercel, GitHub, Stripe</p></div>
+    <div><h3>Content</h3><p>Video editing, animation, captions, thumbnails, carousel and graphic design</p></div>
+    <div><h3>Channels</h3><p>Instagram, YouTube Studio, LinkedIn, Meta Business tools</p></div>
+    <div><h3>Analytics</h3><p>YouTube Analytics, Vercel Analytics, funnel and event tracking, observability</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Contact</p>
+    <h2>Happy to walk through any of this.</h2>
+  </div>
+  <div class="contact">
+    <div class="cgrid">
+      <div><span class="lab">Email</span><span class="val">tobaina@gmail.com</span></div>
+      <div><span class="lab">Phone</span><span class="val">226 883 3700</span></div>
+      <div><span class="lab">LinkedIn</span><a href="https://www.linkedin.com/in/tobaina/">linkedin.com/in/tobaina</a></div>
+      <div><span class="lab">Location</span><span class="val">Cambridge, Ontario</span></div>
+    </div>
+    <p class="note">If it is useful, I can show the CRM itself rather than screenshots of it, and walk through how the automated workflows are set up.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="shell">
+  <p>Tobi Aina. Figures current as of December 2026.</p>
+</footer>
+
+</body>
+</html>
