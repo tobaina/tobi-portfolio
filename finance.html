@@ -166,6 +166,22 @@ footer p { font-family:var(--mono); font-size:.75rem; color:var(--muted); }
 :root[data-theme="dark"]{--amber:#ff9d5c}
 .shead>p:not(.lab){max-width:44rem}
 .card .lab{font-size:.75rem}
+.app{padding:1.4rem}.app p{font-size:.9375rem}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis b{display:block;font-family:var(--mono);font-size:1.3rem;font-weight:600;color:var(--blue-ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kpis span{font-size:.875rem;color:var(--muted)}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line);margin-top:1rem}.split i{display:block;transition:width .3s}
+.card .chk{font-weight:600}.app .good{color:var(--green)}.app .err{color:var(--amber);margin-top:.4rem}.err:empty{display:none}.app .hold{color:var(--amber)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.app button{font:600 .9375rem var(--sans);min-height:44px;padding:.45rem .95rem;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.app button[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.app button.go{background:#1763d7;border-color:#1763d7;color:#fff}.app button:disabled{opacity:.45;cursor:not-allowed}
+.app :focus-visible{outline:2px solid var(--blue);outline-offset:2px}#panel:focus{outline:none}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}.foot{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem}
+.q{border-top:1px solid var(--line);padding:1rem 0;margin-top:.8rem}.q+.q{margin-top:0}.q p{margin-top:.25rem}.q .r{display:flex;justify-content:space-between;gap:1rem;color:var(--ink)}.q .r b:last-child{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.app label{display:block;font-size:.875rem;color:var(--muted);margin-top:.6rem}
+.app input,.app textarea{display:block;width:100%;max-width:38rem;min-height:44px;margin-top:.25rem;padding:.5rem .7rem;font:1rem/1.5 var(--sans);color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:8px}
+.app table{border-collapse:collapse;width:100%;max-width:44rem;margin-top:.7rem;font-size:.9375rem}.app th,.app td{text-align:left;padding:.5rem .4rem .5rem 0;border-bottom:1px solid var(--line)}.app th{color:var(--muted);font-weight:600;font-size:.8125rem}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}@media(max-width:420px){.four{font-size:.8125rem!important}}
 .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}.cta a{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.15rem;border-radius:11px;font-weight:600;text-decoration:none}.b1{background:#1763d7;color:#fff}.b2{border:1px solid var(--line);background:var(--paper);color:var(--ink)}.more{font-size:.875rem;color:var(--muted)}
 .foc{margin-top:.3rem;font-weight:600;color:var(--ink);font-size:.9375rem}
 .plan .stat{margin-bottom:.35rem}.ledger .ev b{color:var(--ink)}.ledger .stat b{color:var(--blue-ink)}
@@ -186,7 +202,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
       <span>Cash Application Specialist, Compugen</span>
       <span>Cambridge, Ontario</span>
     </div>
-    <p class="cta"><a class="b1" href="#work">See what I have built</a><a class="b2" href="#contact">Contact me</a></p>
+    <p class="cta"><a class="b1" href="#cash">Try my cash application demo</a><a class="b2" href="#work">See what I have built</a></p>
     <div class="figs">
       <div class="fig"><b>5 hrs</b><span>of manual follow up removed each week with automated reminders and status updates</span></div>
       <div class="fig"><b>50%</b><span>cut in weekly report preparation, from four hours to two</span></div>
@@ -197,6 +213,24 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
 </header>
 
 <main>
+<section class="band" id="cash">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Try it</p>
+    <h2>One day of customer payments, and no posting without proof.</h2>
+    <p>This is my cash application design, working. It posts a payment only when the remittance and the amount both agree. Review the exceptions yourself, or tap Run the whole day.</p>
+    <p><span class="stat"><b>Working demo</b></span> <span class="stat">Customers and amounts are made up</span></p>
+  </div>
+  <div class="card app">
+    <div class="kpis" id="kpis"></div>
+    <div class="split" id="split" aria-hidden="true"></div>
+    <p class="chk" id="chk" role="status"></p>
+    <div class="tabs" role="tablist" aria-label="Cash application demo" id="tabs"></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
+    <div class="bar foot"><button class="go" id="runall">Run the whole day</button><button id="reset">Start again</button><button id="mode"></button></div>
+  </div>
+ </div>
+</section>
 <section>
  <div class="shell">
   <div class="shead">
@@ -238,9 +272,9 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
       <p class="links"><a href="https://aidrr.com">aidrr.com</a></p>
     </article>
 
-    <article class="card" id="cash">
-      <div class="top"><h3>Cash application automation</h3><span class="role">Workflow design</span></div>
-      <p>A design for matching customer payments to invoices with AI help, based on how the work is done by hand.</p>
+    <article class="card">
+      <div class="top"><h3>Cash application automation</h3><span class="role">Workflow design with demo</span></div>
+      <p>A design for matching customer payments to invoices with AI help, based on how the work is done by hand. You can try it at the top of this page.</p>
       <ul>
         <li><b>Sort first.</b> I worked through real daily bank statements to set the rules that separate card and lockbox payments from the CAD and USD credits that need a remittance</li>
         <li><b>Read the remittance.</b> The workflow pulls out the invoice details so nobody has to type them</li>
@@ -284,7 +318,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
   </div>
   <div class="ledger">
     <div class="row"><div class="req">AI first process redesign</div><div class="ev">Mapped the path from invoice to payment at Compugen and found where approvals slowed down, which cut delays by about 20 percent. Mapped how members join, pay and get paid at Unity Stash.</div></div>
-    <div class="row"><div class="req">Hands on building and automation</div><div class="ev">The CRM and PayTrakr, both built with Claude Code. Slack and email connected to the CRM. Power Automate reminders at Compugen, saving about five hours a week.</div></div>
+    <div class="row"><div class="req">Hands on building and automation</div><div class="ev">The CRM, PayTrakr and the cash application demo, all built with Claude Code. Slack and email connected to the CRM. Power Automate reminders at Compugen, saving about five hours a week.</div></div>
     <div class="row"><div class="req">Finance and accounting operations</div><div class="ev">Cash application at Compugen and Mother Parkers. Billing and receivables reconciliation at Flexiti. Accrual and payment checks during system updates.</div></div>
     <div class="row"><div class="req">Reports and dashboards</div><div class="ev">Live operations dashboards in the CRM. Excel templates at Mother Parkers that cut weekly preparation from four hours to two.</div></div>
     <div class="row"><div class="req">Controls, testing and documentation</div><div class="ev">Approvals, written reasons and audit logs in the CRM, with more than 1,900 automated tests. Step by step procedures written for finance staff at Compugen.</div></div>
@@ -351,5 +385,67 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
 </main>
 <footer class="shell"><p>Tobi Aina. Figures current as of December 2026.</p></footer>
 
+<script>
+// Cash application demo. Money is in whole cents. All customers and amounts are made up.
+const INV=[["INV-5101","Harbour Foods","CAD",125000],["INV-5102","Harbour Foods","CAD",80050],["INV-5103","Lakeview School","CAD",342000],["INV-5104","Pine Ridge","CAD",99500],["INV-5105","Northline","USD",215000],["INV-5106","Cedar Clinic","CAD",64075],["INV-5107","Delta Print","CAD",150000],["INV-5108","Summit Tech","USD",480000]].map(([id,who,cur,amt])=>({id,who,cur,amt}));
+const BANK=[["CARD BATCH","CAD",231040,"card"],["LOCKBOX DEPOSIT","CAD",518000,"lockbox"],["EFT HARBOUR FOODS","CAD",205050,"credit",["INV-5101","INV-5102"]],["EFT LAKEVIEW SCHOOL","CAD",342000,"credit",["INV-5103"]],["EFT 77120","CAD",64075,"credit",null],["WIRE NORTHLINE","USD",215000,"credit",["INV-5105"]],["EFT PINE RIDGE","CAD",94500,"credit",["INV-5104"]],["WIRE SUMMIT TECH","USD",480000,"credit",["INV-5180"]],["EFT DELTA PRINT","CAD",155000,"credit",["INV-5107"]]].map(([memo,cur,amt,type,remit],i)=>({id:"P"+(i+1),memo,cur,amt,type,remit:remit||null}));
+const money=(c,cur="CAD")=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+cur;
+const add=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function sort(bank,inv,auto=true){
+  const used=new Set();
+  return bank.map(p=>{
+    const ask=(kind,why,yes,x={})=>({...p,state:"wait",kind,why,yes,applied:0,extra:0,open:p.amt,...x});
+    if(!auto)return ask("manual","Automation is off. Check this one by hand.","Record as checked, keep unapplied");
+    if(p.type!=="credit")return {...p,state:"routed",applied:0,extra:0,open:0,why:p.type==="card"?"Sent to the card process":"Sent to the lockbox process"};
+    if(!p.remit){const m=inv.find(i=>i.cur===p.cur&&i.amt===p.amt);return ask("proof",m?`The amount matches ${m.id} exactly, but there is no remittance to prove it.`:"No remittance came with this payment.","Ask for a remittance, keep unapplied")}
+    const list=p.remit.map(id=>inv.find(i=>i.id===id));
+    if(list.some(i=>!i))return ask("unknown",`The remittance names ${p.remit.filter(id=>!inv.some(i=>i.id===id)).join(", ")}, which is not an open invoice.`,"Query the customer, keep unapplied");
+    if(list.some(i=>i.cur!==p.cur))return ask("currency","The payment and the invoice are in different currencies.","Query the customer, keep unapplied");
+    if(p.remit.some(id=>used.has(id)))return ask("twice","This invoice was already paid today.","Query the customer, keep unapplied");
+    p.remit.forEach(id=>used.add(id));
+    const due=add(list,i=>i.amt),gap=p.amt-due;
+    if(!gap)return {...p,state:"posted",applied:p.amt,extra:0,open:0,why:`Remittance and amount both agree with ${p.remit.join(" and ")}`};
+    return gap<0?ask("short",`Short by ${money(-gap,p.cur)} on ${p.remit.join(" and ")}.`,"Post it and send the short amount to collections",{then:{applied:p.amt,extra:0,open:0}}):ask("over",`Over by ${money(gap,p.cur)} on ${p.remit.join(" and ")}.`,"Post the invoice and hold the extra",{then:{applied:due,extra:gap,open:0}});
+  });
+}
+const settle=(x,hold)=>Object.assign(x,{state:"person"},hold||!x.then?{}:x.then);
+function totals(items,cur){const a=items.filter(x=>x.cur===cur),w=s=>add(a.filter(x=>s.includes(x.state)),x=>x.open);return {bank:add(a,x=>x.amt),routed:add(a.filter(x=>x.state==="routed"),x=>x.amt),applied:add(a,x=>x.applied),extra:add(a,x=>x.extra),unapplied:w(["person"]),waiting:w(["wait"])}}
+const agrees=t=>t.bank===t.routed+t.applied+t.extra+t.unapplied+t.waiting;
+const canClose=items=>!items.some(x=>x.state==="wait")&&["CAD","USD"].every(c=>agrees(totals(items,c)));
+function runTests(){
+  const I=[{id:"INV-1",who:"A",cur:"CAD",amt:10000},{id:"INV-2",who:"A",cur:"CAD",amt:5000}],one=(amt,remit,cur="CAD",type="credit")=>sort([{id:"T",memo:"T",cur,amt,type,remit}],I)[0],all=sort(BANK,INV),done=sort(BANK,INV).map(x=>x.state==="wait"?settle(x):x);
+  return [["Remittance and exact amount posts by itself",one(10000,["INV-1"]).state==="posted"],["One payment can clear two invoices",one(15000,["INV-1","INV-2"]).state==="posted"],["An exact amount with no remittance is held",one(10000,null).kind==="proof"],["One cent short goes to a person",one(9999,["INV-1"]).kind==="short"],["One cent over goes to a person",one(10001,["INV-1"]).kind==="over"],["An unknown invoice number is never guessed",one(10000,["INV-9"]).kind==="unknown"],["A USD payment cannot clear a CAD invoice",one(10000,["INV-1"],"USD").kind==="currency"],["The same invoice cannot be paid twice",sort([{id:"a",memo:"",cur:"CAD",amt:10000,type:"credit",remit:["INV-1"]},{id:"b",memo:"",cur:"CAD",amt:10000,type:"credit",remit:["INV-1"]}],I)[1].kind==="twice"],["Card and lockbox money goes to its own process",one(500,null,"CAD","card").state==="routed"&&one(500,null,"CAD","lockbox").state==="routed"],["CAD and USD totals agree with the bank before review",["CAD","USD"].every(c=>agrees(totals(all,c)))],["CAD and USD totals agree with the bank after review",["CAD","USD"].every(c=>agrees(totals(done,c)))],["The day cannot close while items wait",!canClose(all)&&canClose(done)],["With automation off, nothing posts by itself",sort(BANK,INV,false).every(x=>x.state==="wait")]];
+}
+
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const TABS=[["pay","Needs review"],["all","All payments"],["rep","Report"],["log","Audit log"],["test","Tests"]];
+const WHY={proof:"No proof yet, email sent to the customer",short:"Freight deduction, collector to follow up",unknown:"Invoice number looks wrong, asked the customer",over:"Customer paid freight twice, holding the extra",manual:"Checked by hand"};
+let S;const note=t=>S.log.unshift(new Date().toLocaleTimeString("en-CA",{hour:"2-digit",minute:"2-digit"})+"  "+t);
+function start(auto=true){S={auto,tab:"pay",closed:false,log:[],items:sort(BANK,INV,auto)};S.items.filter(x=>x.state!=="wait").forEach(x=>note(`Rule: ${x.id}, ${money(x.amt,x.cur)}. ${x.why}.`));note(`${S.items.filter(x=>x.state==="wait").length} of ${BANK.length} payments sent to a person.`);draw()}
+const table=(h,r,c)=>`<table class="${c}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const V={
+ pay(){const w=S.items.filter(x=>x.state==="wait"),x=w[0];if(!x)return `<h3>Every payment is settled</h3>`+(S.closed?`<p class="good">Day closed. CAD and USD both agree with the bank.</p>`:`<div class="bar"><button class="go" id="close">Close the day</button></div>`);
+  return `<h3>${w.length} waiting for a person</h3><div class="q"><div class="r"><b>${esc(x.memo)}</b><b>${money(x.amt,x.cur)}</b></div><p>${esc(x.why)}</p><label for="why">Reason for your decision</label><input id="why" maxlength="120" autocomplete="off"><div class="bar"><button class="go" data-yes="${x.id}">${esc(x.yes)}</button>${x.then?`<button data-hold="${x.id}">Keep unapplied</button>`:""}</div><p class="err" id="err" role="alert"></p></div>`+(w.length>1?`<p class="more">Next: ${w.slice(1).map(y=>esc(y.memo)).join(", ")}</p>`:"")},
+ all(){const N={posted:"Posted by rule",routed:"Routed",person:"Decided by a person",wait:"Waiting"};return `<h3>${BANK.length} payments on the bank statement</h3>`+table(["Payment","Amount","Result"],S.items.map(x=>[esc(x.memo),money(x.amt,x.cur),N[x.state]]),"")},
+ rep(){const c=totals(S.items,"CAD"),u=totals(S.items,"USD"),R=[["Bank total","bank"],["Card and lockbox","routed"],["Applied to invoices","applied"],["Extra, held","extra"],["Unapplied","unapplied"],["Waiting","waiting"]],f=(t,k)=>money(t[k],"").trim();return `<h3>Bank to ledger, by currency</h3>`+table(["Line","CAD","USD"],[...R.map(([n,k])=>[n,f(c,k),f(u,k)]),["<b>Difference</b>",...[c,u].map(t=>`<b>${money(t.bank-t.routed-t.applied-t.extra-t.unapplied-t.waiting,"").trim()}</b>`)]],"num")},
+ log(){return `<h3>${S.log.length} entries, newest first</h3><ul class="log">${S.log.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`},
+ test(){const t=runTests();return `<h3>${t.filter(x=>x[1]).length} of ${t.length} checks passed</h3><p>These ran in your browser when you opened this tab.</p><ul class="log">${t.map(([n,k])=>`<li class="${k?"good":"err"}">${k?"Passed":"Failed"}: ${esc(n)}</li>`).join("")}</ul>`}};
+function draw(){const n=s=>S.items.filter(x=>x.state===s).length,ok=["CAD","USD"].every(c=>agrees(totals(S.items,c)));
+ $("kpis").innerHTML=[[n("posted"),"posted by the rules"],[n("routed"),"routed to card and lockbox"],[n("person"),"decided by a person"],[n("wait"),"waiting"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+ $("split").innerHTML=[["posted","blue"],["routed","muted"],["person","green"],["wait","amber"]].map(([s,c])=>`<i style="width:${n(s)/BANK.length*100}%;background:var(--${c})"></i>`).join("");
+ $("chk").textContent=ok?"CAD and USD totals agree with the bank.":"Totals do not agree with the bank. Stop and check.";$("chk").className="chk "+(ok?"good":"err");
+ $("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${k===S.tab}" tabindex="${k===S.tab?0:-1}" data-tab="${k}">${t}</button>`).join("");
+ $("panel").setAttribute("aria-labelledby","t-"+S.tab);$("panel").innerHTML=V[S.tab]();$("mode").textContent=S.auto?"Turn automation off":"Turn automation on"}
+const go=k=>{S.tab=k;draw();$("t-"+k).focus({preventScroll:true})};
+$("tabs").onclick=e=>{if(e.target.dataset.tab)go(e.target.dataset.tab)};
+$("tabs").onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.findIndex(t=>t[0]===S.tab)+d+TABS.length)%TABS.length][0])};
+$("panel").onclick=e=>{const d=e.target.dataset,id=d.yes||d.hold;if(id){const x=S.items.find(i=>i.id===id),r=$("why").value.trim();if(r.length<4){$("err").textContent="Please give a short reason first.";$("why").focus();return}settle(x,!!d.hold);note(`Person: ${x.id}, ${money(x.amt,x.cur)}. ${d.hold?"Keep unapplied":x.yes}. Reason: ${r}`);draw();($("why")||$("close"))?.focus({preventScroll:true})}
+ else if(e.target.id==="close"&&canClose(S.items)){S.closed=true;note("Day closed. CAD and USD both agree with the bank.");draw()}};
+$("runall").onclick=()=>{start(S.auto);S.items.filter(x=>x.state==="wait").forEach(x=>{settle(x);note(`Person: ${x.id}, ${money(x.amt,x.cur)}. ${x.yes}. Reason: ${WHY[x.kind]}`)});S.closed=true;note("Day closed. CAD and USD both agree with the bank.");S.tab="rep";draw();document.querySelector(".app").scrollIntoView({block:"start"})};
+$("reset").onclick=()=>start(S.auto);$("mode").onclick=()=>start(!S.auto);start();
+}
+
+</script>
 </body>
 </html>
