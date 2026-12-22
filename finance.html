@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tobi Aina Finance Operations and AI Portfolio</title>
+<meta name="description" content="Tobi Aina. Finance operations, AI and automation. A working mortgage servicing sample, an operations CRM in daily use, and the finance work behind them.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tobi.getpolisha.com/finance">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tobi Aina Portfolio">
+<meta property="og:description" content="Tobi Aina. Finance operations, AI and automation. A working mortgage servicing sample, an operations CRM in daily use, and the finance work behind them.">
+<style>:root{color-scheme:light}html,body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Polisha Systems design language: IBM Plex, the brand blue, the 72px hero grid
+   under a white wash, radii 8/11/17/24. One reading column with two spines: the
+   employment record, then a capability ledger that pairs each area of work with
+   where it was actually done. */
+:root {
+  --paper:#ffffff; --ice:#f4f8ff; --raise:#f7faff;
+  --ink:#0a0c10; --body:#4e5663; --muted:#687180;
+  --navy:#111d35; --blue:#1763d7; --blue-ink:#0f49a8; --blue-soft:#eaf1fe;
+  --green:#076b4d; --line:#dfe4ec; --grid-line:#edf0f5;
+  --wash-mid:rgba(255,255,255,.72); --wash-end:#ffffff;
+  --on-navy:#e8eefa;
+  --sans:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#0a0f1a; --ice:#111a2b; --raise:#0f1726;
+    --ink:#eef3fa; --body:#b2bfd2; --muted:#8593a8;
+    --navy:#0f1a2e; --blue:#5b9bff; --blue-ink:#8fb4ff; --blue-soft:#15243d;
+    --green:#4fc79a; --line:#22304a; --grid-line:#131f33;
+    --wash-mid:rgba(10,15,26,.72); --wash-end:#0a0f1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#0a0f1a; --ice:#111a2b; --raise:#0f1726;
+  --ink:#eef3fa; --body:#b2bfd2; --muted:#8593a8;
+  --navy:#0f1a2e; --blue:#5b9bff; --blue-ink:#8fb4ff; --blue-soft:#15243d;
+  --green:#4fc79a; --line:#22304a; --grid-line:#131f33;
+  --wash-mid:rgba(10,15,26,.72); --wash-end:#0a0f1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background: var(--paper); color: var(--body);
+  font-family: var(--sans); font-size:1rem; line-height:1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.shell {
+  width: min(1060px, 100%); margin-inline:auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1,h2,h3 { color: var(--ink); text-wrap: balance; margin:0; font-weight:700; }
+h1 { font-size: clamp(1.95rem, 5.4vw, 3.15rem); line-height:1.06; letter-spacing:-.035em; }
+h1 em { font-style:normal; color: var(--blue-ink); }
+h2 { font-size: clamp(1.3rem, 3.1vw, 1.85rem); line-height:1.16; letter-spacing:-.026em; }
+h3 { font-size:1.0625rem; line-height:1.3; letter-spacing:-.012em; font-weight:600; }
+p { margin:0; }
+a { color: var(--blue-ink); text-underline-offset:.18em; text-decoration-thickness:.06em; }
+a:focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:4px; }
+.lab {
+  font-family: var(--mono); font-size:.6875rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color: var(--muted);
+}
+
+/* hero */
+.hero {
+  position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  padding-bottom: 2.75rem; background: var(--paper);
+}
+.hero::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:72px 72px; background-position:center top;
+}
+.hero::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, transparent 0%, var(--wash-mid) 58%, var(--wash-end) 100%);
+}
+.hero .shell { position:relative; z-index:1; }
+.hero .lab { color: var(--blue-ink); }
+.hero h1 { margin:.8rem 0 0; }
+.hero .sub { margin-top:1.1rem; font-size:1.125rem; max-width:41rem; }
+.idline { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin-top:1.5rem; align-items:baseline; }
+.idline .who { font-weight:700; color:var(--ink); font-size:1rem; }
+.idline span:not(.who) { font-family:var(--mono); font-size:.8125rem; color:var(--muted); }
+
+/* figures */
+.figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; margin-top:2rem; }
+.fig { background:var(--paper); padding:1rem 1.1rem; min-width:0; }
+.fig b { display:block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:1.45rem; font-weight:600; color:var(--blue-ink); letter-spacing:-.02em; }
+.fig span { display:block; margin-top:.3rem; font-size:.875rem; line-height:1.45; color:var(--muted); }
+
+section { padding-block:3.25rem; }
+section + section { border-top:1px solid var(--line); }
+.band { background: var(--ice); }
+.shead { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.75rem; }
+
+/* experience */
+.exp { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; }
+.job { background:var(--paper); display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); }
+.job > div { padding:1.15rem 1.2rem; min-width:0; }
+.job .when { background:var(--raise); }
+.job .when b { display:block; font-size:.9375rem; color:var(--ink); font-weight:600; }
+.job .when span { display:block; margin-top:.25rem; font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+.job .what h3 { margin-bottom:.15rem; }
+.job .what .org { font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blue-ink); }
+.job ul { margin:.65rem 0 0; padding-left:1.05rem; font-size:.9375rem; }
+.job li { margin-top:.3rem; }
+@media (max-width:640px){ .job { grid-template-columns:1fr; } .job .when { padding-bottom:.5rem; } .job .what { padding-top:.6rem; } }
+
+/* work */
+.work { display:grid; gap:1rem; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:17px; padding:1.4rem; min-width:0; }
+.card .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem .75rem; }
+.card .role { font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-ink); }
+.card p { margin-top:.6rem; font-size:.9875rem; }
+.card ul { margin:.7rem 0 0; padding-left:1.05rem; font-size:.9375rem; }
+.card li { margin-top:.3rem; }
+.card .links { display:flex; flex-wrap:wrap; gap:.35rem .9rem; margin-top:.9rem; font-family:var(--mono); font-size:.8125rem; }
+.stat { display:inline-block; background:var(--blue-soft); color:var(--ink); border-radius:999px; padding:.2rem .65rem; font-family:var(--mono); font-size:.75rem; font-variant-numeric:tabular-nums; }
+.stat b { color:var(--blue-ink); font-weight:600; }
+
+/* demo */
+.demo { display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1.5rem; align-items:start; margin-top:.9rem; }
+.demo video { width:100%; max-width:100%; border-radius:17px; border:1px solid var(--line); background:#000; display:block; }
+@media (max-width:620px){ .demo { grid-template-columns:1fr; } .demo .vid { max-width:15rem; } }
+
+/* ledger */
+.ledger { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:17px; overflow:hidden; }
+.row { background:var(--paper); display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); }
+.row > div { padding:.95rem 1.1rem; min-width:0; }
+.row .req { font-weight:600; font-size:.9375rem; color:var(--ink); background:var(--raise); }
+.row .ev { font-size:.9375rem; }
+@media (max-width:640px){ .row { grid-template-columns:1fr; } .row .req { padding-bottom:.4rem; } .row .ev { padding-top:.4rem; } }
+
+/* tools */
+.tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1.25rem; }
+.tools h3 { margin-bottom:.4rem; }
+.tools p { font-family:var(--mono); font-size:.8125rem; line-height:1.65; color:var(--body); }
+
+/* contact */
+.contact { background:var(--navy); color:var(--on-navy); border-radius:24px; padding:1.75rem; display:grid; gap:1.15rem; }
+.cgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1.1rem; }
+.cgrid div { min-width:0; }
+.cgrid .lab { display:block; margin-bottom:.25rem; color:rgba(232,238,250,.62); }
+.cgrid .val { font-family:var(--mono); font-size:.9375rem; word-break:break-word; color:#fff; }
+.cgrid a { font-family:var(--mono); font-size:.9375rem; word-break:break-word; color:#bcd4ff; }
+.contact .note { font-size:.9375rem; color:rgba(232,238,250,.9); }
+footer { padding-block:2rem 3rem; border-top:1px solid var(--line); }
+footer p { font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+
+/* working sample, same tokens as the rest of the page */
+:root{--amber:#c2570c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--amber:#ff9d5c}}
+:root[data-theme="dark"]{--amber:#ff9d5c}
+.shead>p:not(.lab){max-width:44rem}
+.app{padding:1.4rem}.app p{font-size:.9375rem}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis b{display:block;font-family:var(--mono);font-size:1.3rem;font-weight:600;color:var(--blue-ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kpis span{font-size:.875rem;color:var(--muted)}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line);margin-top:1rem}.split i{display:block;transition:width .3s}
+.card .chk{font-weight:600}.app .good{color:var(--green)}.app .err{color:var(--amber);margin-top:.4rem}.err:empty{display:none}.app .hold{color:var(--amber)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.app button{font:600 .9375rem var(--sans);min-height:44px;padding:.45rem .95rem;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.app button[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.app button.go{background:#1763d7;border-color:#1763d7;color:#fff}.app button:disabled{opacity:.45;cursor:not-allowed}
+.app :focus-visible{outline:2px solid var(--blue);outline-offset:2px}#panel:focus{outline:none}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}.foot{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem}
+.q{border-top:1px solid var(--line);padding:1rem 0;margin-top:.8rem}.q+.q{margin-top:0}.q p{margin-top:.25rem}.q .r{display:flex;justify-content:space-between;gap:1rem;color:var(--ink)}.q .r b:last-child{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.app label{display:block;font-size:.875rem;color:var(--muted);margin-top:.6rem}
+.app input,.app textarea{display:block;width:100%;max-width:38rem;min-height:44px;margin-top:.25rem;padding:.5rem .7rem;font:1rem/1.5 var(--sans);color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:8px}
+.app table{border-collapse:collapse;width:100%;max-width:44rem;margin-top:.7rem;font-size:.9375rem}.app th,.app td{text-align:left;padding:.5rem .4rem .5rem 0;border-bottom:1px solid var(--line)}.app th{color:var(--muted);font-weight:600;font-size:.8125rem}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}@media(max-width:420px){.four{font-size:.8125rem!important}}
+.card .lab{font-size:.75rem}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}.cta a{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.15rem;border-radius:11px;font-weight:600;text-decoration:none}.b1{background:#1763d7;color:#fff}.b2{border:1px solid var(--line);background:var(--paper);color:var(--ink)}.more{font-size:.875rem;color:var(--muted)}
+.foc{margin-top:.3rem;font-weight:600;color:var(--ink);font-size:.9375rem}
+.plan .stat{margin-bottom:.35rem}.ledger .ev b{color:var(--ink)}.ledger .stat b{color:var(--blue-ink)}
+.gap{margin-top:1.5rem}.card .log{list-style:none;padding:0;max-height:26rem;overflow:auto}.log li{border-top:1px solid var(--line);padding:.5rem 0;margin:0;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var(--line);border-radius:11px}figcaption{font-size:.875rem;color:var(--muted);margin-top:.5rem}
+.card li b,.card li strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <p class="lab">Finance operations, AI and automation</p>
+    <h1>I know how <em>finance work</em> gets done by hand, and I build the systems that take it over safely.</h1>
+    <p class="sub">I have done cash application at Compugen and Mother Parkers, helped automate credit approval at Flexiti, and helped design and test a savings platform where many people pay in and each is paid out in turn. I now build business systems with Claude Code, including an operations CRM that a service team works in every day.</p>
+    <div class="idline">
+      <span class="who">Tobi Aina</span>
+      <span>Cash Application Specialist, Compugen</span>
+      <span>Cambridge, Ontario</span>
+    </div>
+    <p class="cta"><a class="b1" href="#sample">Try the working sample</a><a class="b2" href="#work">See what I have built</a></p>
+    <div class="figs">
+      <div class="fig"><b>5 hrs</b><span>of manual follow up removed each week with automated reminders and status updates</span></div>
+      <div class="fig"><b>50%</b><span>cut in weekly report preparation, from four hours to two</span></div>
+      <div class="fig"><b>1,900+</b><span>automated tests on the CRM I built and look after</span></div>
+      <div class="fig"><b>17</b><span>checks passed by the mortgage sample below, which you can run yourself</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="sample">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Working sample</p>
+    <h2>One day of mortgage servicing, from bank deposits to investor payout.</h2>
+    <p>Clear payments post by themselves. Anything unusual waits for a person, who must give a reason. Settle the items yourself, or tap Run the whole day to see it from start to finish.</p>
+    <p><span class="stat"><b>Prototype</b></span> <span class="stat">All names, loans and amounts are made up</span></p>
+  </div>
+  <div class="card app">
+    <div class="kpis" id="kpis"></div>
+    <div class="split" id="split" aria-hidden="true"></div>
+    <p class="chk" id="chk" role="status"></p>
+    <div class="tabs" role="tablist" aria-label="Mortgage servicing sample" id="tabs"></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
+    <div class="bar foot"><button class="go" id="runall">Run the whole day</button><button id="reset">Start again</button><button id="mode"></button></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Mortgage work</p>
+    <h2>How my finance work carries over to a private lender.</h2>
+    <p>I have not worked in mortgage servicing. I have worked on the same kinds of problem in other parts of finance.</p>
+  </div>
+  <div class="ledger">
+    <div class="row"><div class="req">Borrower payments</div><div class="ev"><b>Cash application at Compugen and Mother Parkers.</b> Matching money in the bank to what is owed, and working out the ones that do not fit.</div></div>
+    <div class="row"><div class="req">Credit decisions</div><div class="ev"><b>Flexiti, a consumer lender.</b> Worked with the IT team to automate credit approval, using a calculator that weighs risk, credit report and past delinquencies. The engine pre approves some applications and escalates the others.</div></div>
+    <div class="row"><div class="req">Investor and MIC money</div><div class="ev"><b>Unity Stash and PayTrakr savings circles.</b> At Unity Stash I worked with the product team to design and test circles, where many people pay in on set dates and each is due a payout. I have since built circles into PayTrakr. The record has to show who paid, who has not, and whose money it is.</div></div>
+    <div class="row"><div class="req">Collections</div><div class="ev"><b>Receivables follow up.</b> The sample above will not draft a reminder while that borrower has a payment still being checked.</div></div>
+    <div class="row"><div class="req">Payout controls</div><div class="ev"><b>The Aidrr payout engine.</b> It cannot pay the same item twice, and people review each schedule before it is final.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Built and tested</p>
+    <h2>What I have built, and how far along each one is.</h2>
+  </div>
+  <div class="work">
+    <article class="card">
+      <div class="top"><h3>Aidrr Operations CRM</h3><span class="role">Live, in daily use</span></div>
+      <p>The system a career services company with a remote team runs on. I designed it, built it and still look after it. Staff, clients and managers each have a portal, and each sees only their own records. The payout engine is the part closest to finance work.</p>
+      <div class="two">
+      <ul>
+        <li><b>It cannot pay twice.</b> The database refuses a second current line for the same engagement and month</li>
+        <li><b>It asks when it is unsure.</b> If no owner is clear, or work was logged after the agreed term ran out, it raises an exception and does not guess</li>
+        <li><b>People review it.</b> Staff approve their schedule or send it back with a reason, then a manager finalises it</li>
+        <li><b>Corrections stay visible.</b> The old line is kept beside the new one, and every change goes to an audit log</li>
+        <li><b>Work runs on schedule.</b> Nine scheduled jobs cover reminders, weekly quality checks, summaries and offboarding, with Slack and email connected</li>
+      </ul>
+      <figure><img src="/assets/crm-approval.jpg" alt="Capacity Requests screen with a pending request, a notes box, and Approve and Reject buttons. The name is blurred."><figcaption>Staff cannot raise their own workload limit. A manager has to approve it. Name blurred.</figcaption></figure>
+      </div>
+      <p style="margin-top:.8rem"><span class="stat"><b>1,900+</b> automated tests</span> <span class="stat"><b>9</b> scheduled jobs</span> <span class="stat"><b>3</b> portals</span></p>
+      <p class="links"><a href="https://aidrr.com">aidrr.com</a></p>
+    </article>
+
+    <article class="card" id="cash">
+      <div class="top"><h3>Cash application automation</h3><span class="role">Workflow design</span></div>
+      <p>A design for matching customer payments to invoices with AI help, based on how the work is done by hand. It is a design, not a live system.</p>
+      <ul>
+        <li><b>Sort first.</b> I worked through real daily bank statements to set the rules that separate card and lockbox payments from the CAD and USD credits that need a remittance</li>
+        <li><b>Read the remittance.</b> The workflow pulls out the invoice details so nobody has to type them</li>
+        <li><b>No evidence, no posting.</b> A payment is held when there is no remittance to support it, even if the amount matches an open invoice exactly</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>PayTrakr</h3><span class="role">Built, now in testing</span></div>
+      <p>A budgeting app you can talk to. Say what you spent, check the card it shows you, then tap to confirm. It also runs savings circles, known as ajo, esusu or susu. I built it with Claude Code.</p>
+      <div class="demo">
+        <div class="vid"><video controls preload="metadata" playsinline poster="/assets/paytrakr-poster.jpg" aria-label="PayTrakr demo, showing where the money went"><source src="/assets/paytrakr-demo.mp4" type="video/mp4"></video></div>
+        <div>
+          <p class="lab">The money rules behind it</p>
+          <ul>
+            <li>A transfer is saved as two entries or not at all</li>
+            <li>A retry cannot post the same entry twice</li>
+            <li>Savings circles show who owes, who paid, who confirmed it and whose turn is next</li>
+            <li>It keeps the record only. Members pay each other, and the app never holds their money</li>
+            <li>The database itself keeps each person to their own records</li>
+          </ul>
+          <p style="margin-top:.8rem"><span class="stat"><b>800+</b> automated tests</span></p>
+          <p class="links"><a href="https://paytrakr.com">paytrakr.com</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>Mortgage servicing sample</h3><span class="role">Prototype, made up data</span></div>
+      <p>The tool at the top of this page. I built it with Claude Code to apply what I know from receivables to a mortgage book. This is the note I would hand to the team with it.</p>
+      <ul>
+        <li><b>What it does.</b> Matches deposits to loans, lists late payments, drafts reminders and works out investor shares</li>
+        <li><b>Who owns it.</b> One named person in Accounting and a named backup. Whoever changes the rules does not approve the exceptions</li>
+        <li><b>How to check it.</b> Applied, held, unapplied and waiting must add up to the bank total, to the cent</li>
+        <li><b>If it fails.</b> Turn automation off. Every deposit then goes to a person and the log keeps running</li>
+        <li><b>How it would go live.</b> First on past months with known answers, then beside the current process until the two agree</li>
+        <li><b>What it does not do yet.</b> It treats loans as interest only and uses a sample fee. Real loans need the loan system and the lender’s own rules</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="top"><h3>ExamReady</h3><span class="role">Prototype</span></div>
+      <p>An exam practice app for Nigerian students, with a diagnostic test, a weekly study plan and a parent report. Scoring uses written rules with tests, so every result can be explained. It runs in the browser only and is not open to the public.</p>
+    </article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Capabilities</p>
+    <h2>What the role needs, and where I have done it.</h2>
+  </div>
+  <div class="ledger">
+    <div class="row"><div class="req">AI first process redesign</div><div class="ev">Mapped the path from invoice to payment at Compugen and found where approvals slowed down, which cut delays by about 20 percent. Mapped how members join, pay and get paid at Unity Stash.</div></div>
+    <div class="row"><div class="req">Hands on building and automation</div><div class="ev">The CRM, PayTrakr and the mortgage sample, all built with Claude Code. Slack and email connected to the CRM. Power Automate reminders at Compugen, saving about five hours a week.</div></div>
+    <div class="row"><div class="req">Finance and accounting operations</div><div class="ev">Cash application at Compugen and Mother Parkers. Billing and receivables reconciliation at Flexiti. Accrual and payment checks during system updates.</div></div>
+    <div class="row"><div class="req">Reports and dashboards</div><div class="ev">Live operations dashboards in the CRM. Excel templates at Mother Parkers that cut weekly preparation from four hours to two.</div></div>
+    <div class="row"><div class="req">Controls, testing and documentation</div><div class="ev">Approvals, written reasons and audit logs in the CRM, with more than 1,900 automated tests. The mortgage sample has a manual fallback and a plain handover note.</div></div>
+    <div class="row"><div class="req">Privacy and compliance</div><div class="ev">People in the CRM and PayTrakr reach only the records they are allowed to see, and the database enforces it. For a lender I would design around FSRA and BCFSA rules with your compliance team from the start.</div></div>
+    <div class="row"><div class="req">Change and adoption</div><div class="ev">Process guides at Compugen and Majorel. Training sessions for finance users during an ERP rollout at KETT. I still support the people who use the CRM.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">First 90 days</p>
+    <h2>How I would start, one team at a time.</h2>
+    <p>This is a starting order from outside the business. I would check it with each team before building anything.</p>
+  </div>
+  <div class="ledger plan">
+    <div class="row"><div class="req">1. Reports built by hand</div><div class="ev"><span class="stat">Time saved <b>high</b></span> <span class="stat">Risk <b>low</b></span><br><b>Automate first.</b> A wrong report can be caught before anyone acts on it, so this is a safe early win.</div></div>
+    <div class="row"><div class="req">2. Typing the same data twice</div><div class="ev"><span class="stat">Time saved <b>high</b></span> <span class="stat">Risk <b>medium</b></span><br><b>Connect or drop.</b> Link the loan system, Microsoft 365, CRM and phone platform. Some of these steps may not be needed at all.</div></div>
+    <div class="row"><div class="req">3. Payment matching</div><div class="ev"><span class="stat">Time saved <b>high</b></span> <span class="stat">Risk <b>medium</b></span><br><b>Automate the clear ones.</b> Run it beside the current process on past months, then send every exception to a person.</div></div>
+    <div class="row"><div class="req">4. Late payment follow up</div><div class="ev"><span class="stat">Time saved <b>medium</b></span> <span class="stat">Risk <b>medium</b></span><br><b>Draft only.</b> The tool prepares the message and a person decides whether to send it.</div></div>
+    <div class="row"><div class="req">5. Investor payouts and credit files</div><div class="ev"><span class="stat">Time saved <b>medium</b></span> <span class="stat">Risk <b>high</b></span><br><b>Prepare and check.</b> The tool does the sums and finds missing documents. A person makes the decision.</div></div>
+  </div>
+  <p style="margin-top:1.2rem">For each one I would record the hours, errors and turnaround time before and after, so the result can be measured.</p>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="shell">
+  <div class="shead">
+    <p class="lab">Experience</p>
+    <h2>Where the work has been done.</h2>
+  </div>
+  <div class="exp"><div class="job"><div class="when"><b>Aug 2025 to present</b><span></span></div><div class="what"><h3>Cash Application Specialist</h3><p class="org">Compugen Inc.</p><p class="foc">Finance operations and automation</p><ul><li>Process customer payments in JD Edwards across CAD and USD accounts, and reconcile the receipts</li><li>Work with collectors on short payments, overpayments and disputed deductions</li><li>Mapped the full path from invoice to payment and wrote the process guides</li><li>Work with finance and systems teams to check cash application during system changes</li><li>Set up automated reminders and status updates in Power Automate, saving about five hours of follow up a week</li></ul></div></div><div class="job"><div class="when"><b>Jan 2025 to Aug 2025</b><span>Through Kelly Services</span></div><div class="what"><h3>Credit Analyst</h3><p class="org">Mother Parkers Tea &amp; Coffee</p><p class="foc">Cash application, credit and reporting</p><ul><li>Matched and posted customer payments alongside credit review</li><li>Checked credit, accrual and payment accuracy during system updates</li><li>Built Excel report templates that cut weekly preparation from four hours to two</li></ul></div></div><div class="job"><div class="when"><b>Sept 2024 to Dec 2024</b><span>Contract</span></div><div class="what"><h3>Billing and Accounts Receivable Analyst</h3><p class="org">Flexiti</p><p class="foc">Credit automation in consumer lending</p><ul><li>Worked with the IT team to automate credit approval, using a calculator that weighs risk, credit report and past delinquencies</li><li>The engine pre approves some applications and escalates the others for review</li><li>Reconciled billing and receivables for customer accounts</li><li>Investigated adjustments and account differences</li></ul></div></div><div class="job"><div class="when"><b>Oct 2023 to Sept 2024</b><span>For Stellantis Group</span></div><div class="what"><h3>Billing and Finance Operations Analyst</h3><p class="org">Majorel</p><p class="foc">Finance operations and process improvement</p><ul><li>Handled billing and finance requests through to an answer</li><li>Wrote process guides used across finance teams</li></ul></div></div><div class="job"><div class="when"><b>July 2020 to Sept 2023</b><span>Paid team project</span></div><div class="what"><h3>Business Analyst</h3><p class="org">Unity Stash</p><p class="foc">Designing and testing savings circles</p><ul><li>Worked with the product team to design and test a savings circle platform, where members pay in on set dates and take turns to be paid</li><li>Covered group set up, tracking of contributions and due dates, payment history and automatic reminders</li></ul></div></div><div class="job"><div class="when"><b>Jan 2014 to June 2020</b><span>Abuja, Nigeria</span></div><div class="what"><h3>Business Analyst</h3><p class="org">KETT Automobile Technologies</p><p class="foc">Finance systems and reporting</p><ul><li>Documented business and finance workflows for an ERP rollout</li><li>Tested reconciliation and reporting, and led user training</li></ul></div></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="shell">
+  <div class="shead"><p class="lab">Tools</p><h2>What I work in.</h2></div>
+  <div class="tools">
+    <div><h3>AI and building</h3><p>Claude Code, Next.js, TypeScript, GitHub, Vercel</p></div>
+    <div><h3>Data</h3><p>PostgreSQL, SQL, Supabase, Excel, Power BI</p></div>
+    <div><h3>Finance</h3><p>JD Edwards, receivables, reconciliation workbooks</p></div>
+    <div><h3>Workplace</h3><p>Microsoft 365, SharePoint, Power Automate, Azure DevOps, Slack</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="shell">
+  <div class="shead"><p class="lab">Contact</p><h2>Give me one of your workflows and an hour.</h2></div>
+  <div class="contact">
+    <div class="cgrid">
+      <div><span class="lab">Email</span><a href="mailto:tobaina@gmail.com">tobaina@gmail.com</a></div>
+      <div><span class="lab">Phone</span><a href="tel:+12268833700">226 883 3700</a></div>
+      <div><span class="lab">LinkedIn</span><a href="https://www.linkedin.com/in/tobaina/">linkedin.com/in/tobaina</a></div>
+      <div><span class="lab">Location</span><span class="val">Cambridge, Ontario</span></div>
+    </div>
+    <p class="note">I will build a first version with you watching, then explain how I would test it, control it and hand it over. I can also show the live CRM on a call, with private details hidden.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="shell"><p>Tobi Aina. Figures current as of December 2026.</p></footer>
+
+<script>
+// Mortgage operations sample. All money is in whole cents. All data is made up.
+const TODAY="2026-12-09",DUE="2026-12-01",PREV_DUE="2026-11-01",FEE_BPS=400;
+const LOANS=[["L-1041","Bennett",241667,0,[["A",6000],["B",4000]]],["L-1042","Rossi",187500,0,[["B",10000]]],["L-1043","Chaudhry",312500,0,[["A",3333],["B",3333],["C",3334]]],["L-1044","Tremblay",205833,0,[["C",10000]]],["L-1045","Okafor",164250,0,[["A",10000]]],["L-1046","Nguyen",278000,0,[["A",5000],["C",5000]]],["L-1047","Marsh",231000,0,[["B",7500],["C",2500]]],["L-1048","Silva",150000,0,[["C",10000]]],["L-1049","Kowalski",262500,0,[["A",2500],["B",7500]]],["L-1050","Grant",198750,0,[["A",10000]]],["L-1051","Haddad",225000,0,[["B",5000],["C",5000]]],["L-1052","Fraser",183333,183333,[["A",10000]]]].map(([id,name,due,prev,own])=>({id,name,due,prev,own}));
+const INVESTORS={A:"Birch Lane Holdings",B:"Northgate Family Trust",C:"R. Delacroix"};
+const BANK=[["PAD L-1041",241667],["PAD L-1042",187500],["PAD L-1043",312500],["PAD L-1044",195833],["E TRANSFER OKAFOR",164250],["PAD L-1046",278000],["PAD L-1047",231000],["RETURNED NSF L-1047",-231000],["PAD L-1048",150000],["PAD L-1048",150000],["E TRANSFER 88213",90000],["PAD L-1049",272500],["PAD L-1050",198750],["PAD L-1051",225000]].map(([memo,amt],i)=>({id:"D"+(i+1),memo,amt}));
+const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+const add=(a,f=x=>x)=>a.reduce((t,x)=>t+f(x),0);
+// 1. Match deposits to loans. Only an exact loan number and amount posts by itself.
+function match(loans,bank,auto=true){
+  const used=new Set();
+  return bank.map(d=>{
+    const ask=(kind,why,yes,loan)=>({...d,state:"wait",kind,why,yes,loan:loan?.id});
+    const ref=(d.memo.match(/L-\d{4}/)||[])[0],loan=loans.find(l=>l.id===ref);
+    if(d.amt<=0)return ask("returned","The bank sent this payment back. The earlier posting has to be reversed.",loan?"Reverse the payment":"Record as returned",loan);
+    if(!auto)return ask("manual","Automation is off. Check this one by hand.",loan?"Post to "+loan.id:"Record as unapplied",loan);
+    if(loan){
+      if(used.has(loan.id))return ask("second","This loan already has a payment today. It may be a duplicate.","Keep and hold the extra",loan);
+      used.add(loan.id);
+      const gap=d.amt-loan.due;
+      if(!gap)return {...d,state:"auto",loan:loan.id};
+      return gap<0?ask("short",`Short by ${money(-gap)}. ${money(loan.due)} was due.`,"Post as a part payment",loan):ask("over",`Over by ${money(gap)}. ${money(loan.due)} was due.`,"Post and hold the extra",loan);
+    }
+    const named=loans.filter(l=>new RegExp("\\b"+l.name+"\\b","i").test(d.memo)&&l.due===d.amt);
+    if(named.length===1)return ask("name",`No loan number. The name and amount fit ${named[0].id}.`,"Post to "+named[0].id,named[0]);
+    return ask("unknown","No loan number and no name that fits.","Record as unapplied");
+  });
+}
+// 2. Totals. A payment above what is due is held, never treated as income.
+const settled=items=>items.filter(x=>x.state!=="wait");
+function position(loans,items){
+  const s=settled(items);
+  const rows=loans.map(l=>{const net=add(s.filter(x=>x.loan===l.id),x=>x.amt),applied=Math.max(0,Math.min(net,l.due));return {...l,net,applied,held:net-applied,owing:l.prev+l.due-applied,waiting:items.some(x=>x.state==="wait"&&x.loan===l.id)}});
+  return {rows,applied:add(rows,r=>r.applied),held:add(rows,r=>r.held),unapplied:add(s.filter(x=>!x.loan),x=>x.amt),waiting:add(items.filter(x=>x.state==="wait"),x=>x.amt)};
+}
+const balanced=(p,bank)=>p.applied+p.held+p.unapplied+p.waiting===add(bank,x=>x.amt);
+const canClose=(loans,items,bank)=>items.length===bank.length&&!items.some(x=>x.state==="wait")&&balanced(position(loans,items),bank);
+// 3. Late payments. No reminder is drafted while that loan has a deposit waiting.
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+function late(loans,items,today=TODAY){
+  return position(loans,items).rows.filter(r=>r.owing>0).map(r=>({...r,days:days(r.prev?PREV_DUE:DUE,today)})).filter(r=>r.days>0).map(r=>({...r,band:r.days>30?"31 to 60 days":"1 to 30 days"})).sort((a,b)=>b.days-a.days||b.owing-a.owing);
+}
+const draft=r=>`Subject: Payment on mortgage ${r.id}
+
+Hello ${r.name},
+
+Our records show ${money(r.owing)} still owing on mortgage ${r.id}. This covers ${r.prev?"the payments due on 1 November and 1 December 2026":r.applied?"the rest of the payment due on 1 December 2026":"the payment due on 1 December 2026"}.
+
+If you have already paid, please reply with the date and how you sent it so we can trace it. If you are finding it hard to pay, please call us so we can talk about it early.
+
+Thank you,
+Mortgage Servicing`;
+// 4. Investor payouts. Only money received and applied is shared out. Leftover cents go to the largest remainders.
+function split(total,own){
+  const p=own.map(([k,b])=>({k,c:Math.floor(total*b/10000),r:total*b%10000}));let left=total-add(p,x=>x.c);
+  [...p].sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0){x.c++;left--}});return p;
+}
+function payouts(loans,items){
+  const by=Object.fromEntries(Object.keys(INVESTORS).map(k=>[k,0]));let fee=0;
+  for(const r of position(loans,items).rows){const f=Math.round(r.applied*FEE_BPS/10000);fee+=f;split(r.applied-f,r.own).forEach(x=>by[x.k]+=x.c)}
+  return {by,fee,total:fee+add(Object.values(by))};
+}
+// 5. Two people. Whoever closes the day cannot approve the payout.
+const clean=s=>String(s||"").trim().toUpperCase();
+const canApprove=(closedBy,who)=>!!closedBy&&clean(who).length>1&&clean(who)!==clean(closedBy);
+function runTests(){
+  const L=[{id:"L-0001",name:"Adams",due:10000,prev:0,own:[["A",3333],["B",3333],["C",3334]]},{id:"L-0002",name:"Baker",due:20000,prev:0,own:[["A",10000]]}],b=(...a)=>a.map(([memo,amt],i)=>({id:"T"+i,memo,amt})),one=(m,a)=>match(L,b([m,a]))[0];
+  const all=match(LOANS,BANK),done=all.map(x=>({...x,state:x.state==="wait"?"person":x.state})),p=position(LOANS,done),pay=payouts(LOANS,done),over=match(L,b(["L-0001",12500])).map(x=>({...x,state:"person"}));
+  return [
+    ["An exact payment posts by itself",one("PAD L-0001",10000).state==="auto"],
+    ["One cent short goes to a person",one("PAD L-0001",9999).kind==="short"],
+    ["One cent over goes to a person",one("PAD L-0001",10001).kind==="over"],
+    ["A name without a loan number never posts by itself",one("E TRANSFER BAKER",20000).state==="wait"],
+    ["A second payment on the same loan is stopped",match(L,b(["L-0001",10000],["L-0001",10000]))[1].kind==="second"],
+    ["A returned payment goes to a person",one("NSF L-0001",-10000).kind==="returned"],
+    ["An unknown loan number is not guessed",one("PAD L-9999",10000).kind==="unknown"],
+    ["With automation off, nothing posts by itself",match(LOANS,BANK,false).every(x=>x.state==="wait")],
+    ["Totals agree with the bank before review",balanced(position(LOANS,all),BANK)],
+    ["Totals agree with the bank after review",balanced(p,BANK)&&p.waiting===0],
+    ["The day cannot close while items wait",!canClose(LOANS,all,BANK)&&canClose(LOANS,done,BANK)],
+    ["An overpayment is held, not counted as income",position(L,over).rows[0].held===2500&&position(L,over).rows[0].applied===10000],
+    ["A returned payment makes the loan late again",late(LOANS,done).some(r=>r.id==="L-1047"&&r.owing===231000)],
+    ["A missed payment from last month moves to the older group",late(LOANS,done)[0].id==="L-1052"&&late(LOANS,done)[0].band==="31 to 60 days"],
+    ["Uneven shares still add up to the cent",add(split(10001,L[0].own),x=>x.c)===10001],
+    ["Payouts and fees equal the money applied",pay.total===p.applied],
+    ["The person who closed the day cannot approve the payout",!canApprove("TA","ta ")&&canApprove("TA","JB")]
+  ];
+}
+
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),hot=window.claude?.hot;
+const TABS=[["pay","Payments"],["late","Late payments"],["inv","Investor payout"],["rep","Report"],["log","Audit log"],["test","Tests"]];
+let S;
+const note=t=>S.log.unshift(new Date().toLocaleTimeString("en-CA",{hour:"2-digit",minute:"2-digit"})+"  "+t);
+function start(auto=true){
+  S={auto,tab:"pay",closedBy:"",approvedBy:"",log:[],txt:{},ok:{},items:match(LOANS,BANK,auto)};
+  S.items.filter(x=>x.state==="auto").forEach(x=>note(`Rule posted ${x.id}, ${money(x.amt)}, to ${x.loan}. Number and amount both match.`));
+  note(`${S.items.filter(x=>x.state==="wait").length} of ${BANK.length} deposits sent to a person.`);draw();
+}
+const field=(id,label,o="")=>`<label for="${id}">${label}</label><input id="${id}" autocomplete="off" value="${esc(S.txt[id]||"")}" ${o}>`;
+const table=(h,r,cls="")=>`<table class="${cls}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const V={
+  pay(){const w=S.items.filter(x=>x.state==="wait");
+    return (w.length?`<h3>${w.length} waiting for a person</h3>`+w.slice(0,1).map(x=>`<div class="q"><div class="r"><b>${esc(x.memo)}</b><b>${money(x.amt)}</b></div><p>${esc(x.why)}</p>${field("r-"+x.id,"Reason for your decision",'maxlength="120"')}<div class="bar"><button class="go" data-yes="${x.id}">${esc(x.yes)}</button>${x.loan&&x.amt>0?`<button data-hold="${x.id}">Hold as unapplied</button>`:""}</div><p class="err" id="e-${x.id}" role="alert"></p></div>`).join("")+(w.length>1?`<p class="more">Next: ${w.slice(1).map(x=>esc(x.memo)).join(", ")}</p>`:""):`<h3>Every deposit is settled</h3>`)
+    +(w.length?"":S.closedBy?`<p>Day closed by ${esc(S.closedBy)}. Next, open Investor payout.</p>`:`<div class="q">${field("closer","Your initials, to close the day",'maxlength="4"')}<div class="bar"><button class="go" id="close" ${canClose(LOANS,S.items,BANK)?"":"disabled"}>Close the day</button></div><p class="err" id="e-close" role="alert"></p></div>`)},
+  late(){const l=late(LOANS,S.items);
+    return `<h3>${l.length} loans with money owing on 9 December 2026</h3>`+l.map(r=>`<div class="q"><div class="r"><b>${r.id} ${r.name}</b><b>${money(r.owing)}</b></div><p>${r.days} days late, in the ${r.band} group.</p>${r.waiting?`<p class="hold">No reminder yet. A deposit for this loan is still waiting for review.</p>`:S.ok[r.id]?`<p class="good">Reminder approved. This sample does not send anything.</p>`:`<label for="m-${r.id}">Reminder draft, edit before approving</label><textarea id="m-${r.id}" rows="11">${esc(S.txt["m-"+r.id]??draft(r))}</textarea><div class="bar"><button class="go" data-mail="${r.id}">Approve the draft</button></div>`}</div>`).join("")},
+  inv(){if(!S.closedBy)return `<h3>Locked until the day is closed</h3><p>A payout can only be worked out from settled payments.</p>`;
+    const p=payouts(LOANS,S.items);
+    return `<h3>${money(p.total)} received and applied</h3>`+table(["Paid to","Amount"],[...Object.entries(p.by).map(([k,v])=>[INVESTORS[k],money(v)]),["Servicing fee, sample rate of 4%",money(p.fee)],["<b>Total</b>",`<b>${money(p.total)}</b>`]],"num")
+    +`<p>Overpayments, unapplied money and returned payments are left out.</p>`+(S.approvedBy?`<p class="good">Approved by ${esc(S.approvedBy)}. Day closed by ${esc(S.closedBy)}.</p>`:`<div class="q">${field("approver","Second person’s initials",'maxlength="4"')}<div class="bar"><button class="go" id="approve">Approve the payout</button></div><p class="err" id="e-approve" role="alert"></p></div>`)},
+  rep(){const p=position(LOANS,S.items);
+    return `<h3>Bank to loan reconciliation</h3>`+table(["Line","Amount"],[["Bank total",money(add(BANK,x=>x.amt))],["Applied to loans",money(p.applied)],["Held, paid over the amount due",money(p.held)],["Unapplied",money(p.unapplied)],["Waiting for a person",money(p.waiting)],["<b>Difference</b>",`<b>${money(add(BANK,x=>x.amt)-p.applied-p.held-p.unapplied-p.waiting)}</b>`]],"num")
+    +`<h3 class="gap">By loan</h3>`+table(["Loan","Due","Applied","Owing"],p.rows.map(r=>[r.id,money(r.due),money(r.applied),money(r.owing)]),"num four")+`<div class="bar"><button id="copy">Copy the report</button></div><p id="copied" role="status"></p>`},
+  log(){return `<h3>${S.log.length} entries, newest first</h3><ul class="log">${S.log.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`},
+  test(){const t=runTests();return `<h3>${t.filter(x=>x[1]).length} of ${t.length} checks passed</h3><p>These ran in your browser when you opened this tab.</p><ul class="log">${t.map(([n,k])=>`<li class="${k?"good":"err"}">${k?"Passed":"Failed"}: ${esc(n)}</li>`).join("")}</ul>`}
+};
+function draw(){
+  const n=s=>S.items.filter(x=>x.state===s).length,p=position(LOANS,S.items),b=balanced(p,BANK);
+  $("kpis").innerHTML=[[money(p.applied),"applied to loans"],[n("auto")+" of "+BANK.length,"posted by the rules"],[n("wait"),"waiting for a person"],[money(add(late(LOANS,S.items),r=>r.owing)),"still owing"]].map(([a,c])=>`<div><b>${a}</b><span>${c}</span></div>`).join("");
+  $("split").innerHTML=[["auto","blue"],["person","green"],["wait","amber"]].map(([s,c])=>`<i style="width:${n(s)/BANK.length*100}%;background:var(--${c})"></i>`).join("");
+  $("chk").textContent=b?`Totals agree with the bank at ${money(add(BANK,x=>x.amt))}.`:"Totals do not agree with the bank. Stop and check.";$("chk").className="chk "+(b?"good":"err");
+  $("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${k===S.tab}" tabindex="${k===S.tab?0:-1}" data-tab="${k}">${t}</button>`).join("");
+  $("panel").setAttribute("aria-labelledby","t-"+S.tab);$("panel").innerHTML=V[S.tab]();
+  $("mode").textContent=S.auto?"Turn automation off":"Turn automation on";
+}
+$("tabs").onclick=e=>{const k=e.target.dataset.tab;if(k){S.tab=k;draw();$("t-"+k).focus({preventScroll:true})}};
+$("tabs").onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=TABS.findIndex(t=>t[0]===S.tab);S.tab=TABS[(i+d+TABS.length)%TABS.length][0];draw();$("t-"+S.tab).focus()};
+$("panel").addEventListener("input",e=>{S.txt[e.target.id]=e.target.value});
+$("panel").addEventListener("click",async e=>{
+  const d=e.target.dataset,id=d.yes||d.hold,v=i=>$(i).value.trim();
+  if(id){const x=S.items.find(i=>i.id===id),r=v("r-"+id);if(r.length<4){$("e-"+id).textContent="Please give a short reason first.";$("r-"+id).focus();return}
+    x.state="person";if(d.hold)x.loan=undefined;note(`Person settled ${x.id}, ${money(x.amt)}. ${d.hold?"Hold as unapplied":x.yes}. Reason: ${r}`);draw();($("panel").querySelector("input"))?.focus({preventScroll:true})}
+  else if(d.mail){S.ok[d.mail]=1;note(`Person approved the reminder draft for ${d.mail}. Nothing was sent.`);draw()}
+  else if(e.target.id==="close"){const w=clean(v("closer"));if(w.length<2){$("e-close").textContent="Please enter at least two letters.";return}S.closedBy=w;note(`${w} closed the day. Totals agree with the bank.`);S.tab="inv";draw()}
+  else if(e.target.id==="approve"){const w=clean(v("approver"));if(!canApprove(S.closedBy,w)){$("e-approve").textContent=w.length<2?"Please enter at least two letters.":"The person who closed the day cannot approve the payout.";return}S.approvedBy=w;note(`${w} approved the investor payout of ${money(payouts(LOANS,S.items).total)}.`);draw()}
+  else if(e.target.id==="copy"){const p=position(LOANS,S.items),c=x=>(x/100).toFixed(2),t="Loan,Due,Applied,Held,Owing\n"+p.rows.map(r=>[r.id,c(r.due),c(r.applied),c(r.held),c(r.owing)].join(",")).join("\n");try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied. Paste it into Excel."}catch{$("copied").textContent="Your browser did not allow copying."}}
+});
+const WHY={short:"Borrower sent the rest separately, checking tomorrow",name:"Name and amount confirmed on the bank record",returned:"Bank returned it, not enough funds",second:"Borrower confirmed it was sent twice",unknown:"No match found, asked the bank for details",over:"Extra will go toward next month",manual:"Checked by hand"};
+$("runall").onclick=()=>{start(S.auto);S.items.filter(x=>x.state==="wait").forEach(x=>{x.state="person";note(`Person settled ${x.id}, ${money(x.amt)}. ${x.yes}. Reason: ${WHY[x.kind]}`)});S.closedBy="AB";note("AB closed the day. Totals agree with the bank.");S.approvedBy="CD";note(`CD approved the investor payout of ${money(payouts(LOANS,S.items).total)}.`);S.tab="inv";draw();$("panel").focus({preventScroll:true});document.querySelector(".app").scrollIntoView({block:"start"})};
+$("reset").onclick=()=>start(S.auto);$("mode").onclick=()=>start(!S.auto);
+hot?.snapshot?.(()=>S);const boot=d=>{if(d?.items&&d.txt){S=d;draw()}else start()};hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+
+</script>
+</body>
+</html>
