@@ -1,0 +1,22 @@
+// Content for the interactive process map. Two versions of the same eight steps.
+const F = "Finance", M = "Assistant";
+export const FLOWS = {
+  current: { note: ["By hand today", "Search email threads, read attachments, compare totals and update the tracking sheet."], steps: [
+    ["Accountant", "Send statement", "Emails the Excel bank report", { In: "CAD and USD bank accounts", Rule: "One file for each statement", Out: "The day’s bank rows", "If it fails": "Ask the accountant to send it again", "By hand": "Already done by hand" }],
+    [F, "Review each row", "Removes cards and lockbox", { In: "Every row in the tracking sheet", Rule: "Only customer credits stay", Out: "Payments to apply", "If it fails": "Unclear rows wait for a second look", "By hand": "Read each description" }],
+    [F, "Find remittance", "Searches the shared mailbox", { In: "Payor, amount and date", Rule: "An amount match alone is not enough", Out: "The customer’s remittance", "If it fails": "Ask the collector", "By hand": "Open each email and attachment" }],
+    ["Control", "Is there proof?", "Remittance or written confirmation", { In: "What was found", Rule: "No proof, no posting", Out: "Yes goes on. No goes back", "If it fails": "The payment stays unapplied", "By hand": "A person decides" }],
+    [F, "Verify in the ERP", "Checks customer and invoices", { In: "Invoice numbers", Rule: "Customer, currency, balance and status agree", Out: "A checked allocation", "If it fails": "Send to a specialist", "By hand": "Look up each invoice" }],
+    [F, "Apply receipt", "Enters the batch", { In: "The checked allocation", Rule: "Check for a duplicate first", Out: "An ERP batch number", "If it fails": "Stop. Do not enter it twice", "By hand": "Type the receipt" }],
+    [F, "File the proof", "Saves the email thread", { In: "The full email", Rule: "Keep the whole thread and attachments", Out: "A named archive file", "If it fails": "Leave the email in place and retry", "By hand": "Save, rename and update the tracking sheet" }],
+    [F, "Confirm posting", "Checks the next day", { In: "The overnight posting", Rule: "Batch, currency and amount agree", Out: "Reconciled", "If it fails": "Investigate. Do not post again", "By hand": "Compare the ERP with the tracking sheet" }] ] },
+  proposed: { note: ["What the assistant hands over", "The source, the amounts, the differences and anything missing."], steps: [
+    ["Accountant", "Supply statement", "No change", { In: "CAD and USD bank accounts", Rule: "The source file is never edited", Out: "The day’s bank rows", "If it fails": "Ask the accountant to send it again", "By hand": "Work from the original statement" }],
+    [M, "Sort the credits", "Sets aside cards and lockbox", { In: "Every row in the tracking sheet", Rule: "The bank description decides", Out: "Payments to apply, with a reason for each exclusion", "If it fails": "Unclear rows go to a person", "By hand": "Read each description" }],
+    [M, "Find remittance", "Searches, reads and suggests", { In: "Payor, amount, date and promised date", Rule: "Search 7, 14, 30, then 90 days, then all", Out: "A suggested match with its source", "If it fails": "Draft a request to the collector", "By hand": "Search the mailbox" }],
+    ["Control", "Is there proof?", "The same rule, enforced by the system", { In: "The suggested match", Rule: "No proof, no posting, even for an exact amount", Out: "Yes goes on. No goes back", "If it fails": "Receipt entry stays locked", "By hand": "A person applies the same rule" }],
+    [F, "Verify in the ERP", "Reviews prepared checks", { In: "Prepared evidence", Rule: "Customer, currency, balance and status agree", Out: "An approved allocation", "If it fails": "Send to a specialist", "By hand": "Look up each invoice" }],
+    [F, "Apply receipt", "A person still enters it", { In: "The approved allocation", Rule: "Duplicates are blocked", Out: "An ERP batch number", "If it fails": "Check for an existing receipt first", "By hand": "No change" }],
+    [F, "File the proof", "Name and folder are prepared", { In: "The full email", Rule: "Move it only after a good copy", Out: "A named archive file", "If it fails": "Retry the archive only", "By hand": "Save and rename the email" }],
+    [F, "Confirm posting", "Differences are flagged", { In: "The overnight posting", Rule: "Batch, currency and amount agree", Out: "Reconciled, or an investigation", "If it fails": "Finance investigates. No second posting", "By hand": "Compare the ERP with the tracking sheet" }] ] }
+};

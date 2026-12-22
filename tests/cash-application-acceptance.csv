@@ -1,0 +1,25 @@
+case,expected
+P-001,Block until written backup is verified. Test vague reply then valid reply.
+P-002,Ready for review after both allocations pass.
+P-003,Hold for short payment instructions.
+P-004,Block duplicate submission.
+P-005,Pending posting. Test successful and failed overnight check.
+P-006,Find advance email using promised date. Validate in USD.
+P-007,Route excess to overpayment review.
+P-008,Route unsupported credit to credit review.
+P-009,GL specialist review only.
+P-010,Exclude lockbox.
+P-011,Exclude card settlement.
+P-012,Exclude card settlement.
+P-013,Exclude card settlement.
+P-014,Review unknown serial.
+P-015,Exclude other company.
+P-016,Exclude debit.
+P-017,Hold ambiguous evidence. Same amount as Lakeview.
+P-018,Block currency mismatch.
+P-019,Hold for manual review. No extraction.
+P-020,Retry archive only. No second receipt.
+P-021,Block incorrect customer.
+P-022,Block closed invoice.
+P-023,Hold unsupported card marker for review.
+P-024,GL blocked without departmental evidence.

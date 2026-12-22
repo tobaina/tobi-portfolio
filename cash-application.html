@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash application case study, Tobi Aina</title>
+<meta name="description" content="How Tobi Aina mapped a cash application process, chose what to automate and protected the decision to apply money. Interactive prototype with fictional data.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/cash-application/styles.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the prototype</a>
+<header class="top"><div class="in">
+  <a class="back" href="/finance#cash">Back to portfolio</a>
+  <h1>An exact match is not proof.</h1>
+  <p>I mapped how a payment moves from the bank statement to a posted receipt. The most important decision came when a payment matched an invoice exactly. Without the customer’s remittance or a collector’s written confirmation, the match still had to wait.</p>
+  <div class="bar"><button type="button" class="go start">Run the 90 second example</button><a class="link" href="#map-h">See the process first</a></div>
+  <p class="tag">Design prototype. Simulated systems and fictional data.</p>
+</div></header>
+<main>
+<section aria-labelledby="map-h"><div class="in">
+  <h2 id="map-h">First, I mapped the work</h2>
+  <p class="lead">Choose any step to see its rule and what happens when it fails.</p>
+  <div class="maptop"><div class="seg" role="tablist" aria-label="Version of the process"><button type="button" role="tab" data-flow="current" aria-controls="map">Today</button><button type="button" role="tab" data-flow="proposed" aria-controls="map">Proposed</button></div>
+  <ul class="key" aria-label="Legend"><li class="finance">Person</li><li class="assistant">Assistant</li><li class="control">Control</li></ul></div>
+  <div class="mapwrap"><div class="map" id="map" role="tabpanel"></div><aside id="stepinfo" aria-live="polite"></aside></div>
+  <p class="count" id="count"></p>
+</div></section>
+
+<section class="band" aria-labelledby="split-h"><div class="in">
+  <h2 id="split-h">Then I decided who does what</h2>
+  <div class="three">
+    <div class="assistant"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="24" height="32" rx="3"/><path d="M14 15h12M14 22h12M14 29h6"/><circle cx="33" cy="32" r="8"/><path d="m39 38 5 5"/></svg><h3>The assistant prepares</h3><p>Sorts bank rows, finds the remittance, reads it and drafts the follow up.</p></div>
+    <div class="control"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z"/><path d="m17 24 5 5 9-10"/></svg><h3>The rules protect</h3><p>No proof, no posting. Duplicates, wrong currency and short payments all stop.</p></div>
+    <div class="finance"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="8"/><path d="M6 42c0-9 6-15 14-15 4 0 7 1 9 3"/><path d="m28 38 5 5 10-11"/></svg><h3>A person decides</h3><p>Confirms the proof, enters the receipt and settles anything unusual.</p></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="try-h" id="try"><div class="in wide">
+  <h2 id="try-h">Now try it</h2>
+  <p class="lead">24 fictional payments, each with a different problem. <button type="button" class="text start">Show me one from start to finish</button></p>
+  <div id="guide" class="guide" hidden></div>
+  <div class="app">
+    <div class="appbar"><div id="scope" class="scope"></div><div class="clock"><span>Demo clock <b id="clock"></b></span><button type="button" data-a="h24">+24 hours</button><button type="button" data-a="h48">+48 hours</button><button type="button" data-a="reset">Reset</button></div></div>
+    <div class="work"><nav class="left" aria-label="Payment queue"><label for="find">Find a customer</label><input id="find" type="search" autocomplete="off"><div id="filters" class="filters" role="group" aria-label="Filter by status"></div><ul id="queue"></ul></nav>
+    <article id="detail" aria-label="Payment review"></article></div>
+  </div>
+  <p id="live" class="live" role="status" aria-live="polite"></p>
+</div></section>
+
+<section class="band" aria-labelledby="fail-h"><div class="in">
+  <h2 id="fail-h">What happens when something fails</h2>
+  <div class="rows">
+    <div><b>No remittance</b><span>The payment waits. The collector is asked, then reminded.</span><em>Collections</em></div>
+    <div><b>The archive copy fails</b><span>Only the copy is retried. The receipt is never entered twice.</span><em>Systems</em></div>
+    <div><b>The posting does not agree</b><span>An investigation opens. Nothing is posted again.</span><em>Finance</em></div>
+    <div><b>The assistant is down</b><span>Work by hand from the original statement. Check for an existing receipt first.</span><em>Finance</em></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="hand-h"><div class="in">
+  <h2 id="hand-h">Tested, and ready to hand over</h2>
+  <div class="nums"><div><b>24 of 24</b><span>payment scenarios pass</span></div><div><b>45 of 45</b><span>rule tests pass</span></div><div><b>3</b><span>screen sizes checked, phone to desktop</span></div></div>
+  <details><summary>How I would run a pilot</summary><ol><li>Replay past payments that already have a known answer.</li><li>Run beside the manual process and compare every decision.</li><li>Measure false matches, handling time, age of missing proof and reconciliation errors.</li><li>Finance signs off before anything is switched on.</li></ol></details>
+  <details><summary>What is simulated here</summary><p>Email, the ERP, file storage and the document reading are all simulated with fictional records. No email is sent, no file is read and no AI service is called. The history is kept in this browser tab only.</p></details>
+</div></section>
+</main>
+<footer class="end"><div class="in"><h2>Have a process like this?</h2><p>I would start the same way, by mapping it with the people who do the work.</p><p><a href="mailto:tobaina@gmail.com">tobaina@gmail.com</a> <a href="/finance">See the rest of my work</a></p></div></footer>
+<script type="module" src="/cash-application/app.js"></script>
+</body>
+</html>
