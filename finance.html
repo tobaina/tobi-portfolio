@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tobi Aina Finance Operations and AI Portfolio</title>
-<meta name="description" content="Tobi Aina. Finance operations, AI and automation. A working mortgage servicing sample, an operations CRM in daily use, and the finance work behind them.">
+<meta name="description" content="Tobi Aina. Finance operations, AI and automation. A working loan payments sample, an operations CRM in daily use, and the finance work behind them.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tobi.getpolisha.com/finance">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Tobi Aina Portfolio">
-<meta property="og:description" content="Tobi Aina. Finance operations, AI and automation. A working mortgage servicing sample, an operations CRM in daily use, and the finance work behind them.">
+<meta property="og:description" content="Tobi Aina. Finance operations, AI and automation. A working loan payments sample, an operations CRM in daily use, and the finance work behind them.">
 <style>:root{color-scheme:light}html,body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -208,7 +208,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
       <div class="fig"><b>5 hrs</b><span>of manual follow up removed each week with automated reminders and status updates</span></div>
       <div class="fig"><b>50%</b><span>cut in weekly report preparation, from four hours to two</span></div>
       <div class="fig"><b>1,900+</b><span>automated tests on the CRM I built and look after</span></div>
-      <div class="fig"><b>17</b><span>checks passed by the mortgage sample below, which you can run yourself</span></div>
+      <div class="fig"><b>17</b><span>checks passed by the payments sample below, which you can run yourself</span></div>
     </div>
   </div>
 </header>
@@ -218,7 +218,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
  <div class="shell">
   <div class="shead">
     <p class="lab">Working sample</p>
-    <h2>One day of mortgage servicing, from bank deposits to investor payout.</h2>
+    <h2>One day of loan payments, from bank deposits to investor payout.</h2>
     <p>Clear payments post by themselves. Anything unusual waits for a person, who must give a reason. Settle the items yourself, or tap Run the whole day to see it from start to finish.</p>
     <p><span class="stat"><b>Prototype</b></span> <span class="stat">All names, loans and amounts are made up</span></p>
   </div>
@@ -226,7 +226,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
     <div class="kpis" id="kpis"></div>
     <div class="split" id="split" aria-hidden="true"></div>
     <p class="chk" id="chk" role="status"></p>
-    <div class="tabs" role="tablist" aria-label="Mortgage servicing sample" id="tabs"></div>
+    <div class="tabs" role="tablist" aria-label="Loan payments sample" id="tabs"></div>
     <div id="panel" role="tabpanel" tabindex="-1"></div>
     <div class="bar foot"><button class="go" id="runall">Run the whole day</button><button id="reset">Start again</button><button id="mode"></button></div>
   </div>
@@ -236,14 +236,14 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
 <section>
  <div class="shell">
   <div class="shead">
-    <p class="lab">Mortgage work</p>
-    <h2>How my finance work carries over to a private lender.</h2>
-    <p>I have not worked in mortgage servicing. I have worked on the same kinds of problem in other parts of finance.</p>
+    <p class="lab">Lending and payments</p>
+    <h2>Finance work that fits a lending business.</h2>
+    <p>Payments in, credit decisions, investor money out, and the controls that hold it together.</p>
   </div>
   <div class="ledger">
     <div class="row"><div class="req">Borrower payments</div><div class="ev"><b>Cash application at Compugen and Mother Parkers.</b> Matching money in the bank to what is owed, and working out the ones that do not fit.</div></div>
     <div class="row"><div class="req">Credit decisions</div><div class="ev"><b>Flexiti, a consumer lender.</b> Worked with the IT team to automate credit approval, using a calculator that weighs risk, credit report and past delinquencies. The engine pre approves some applications and escalates the others.</div></div>
-    <div class="row"><div class="req">Investor and MIC money</div><div class="ev"><b>Unity Stash and PayTrakr savings circles.</b> At Unity Stash I worked with the product team to design and test circles, where many people pay in on set dates and each is due a payout. I have since built circles into PayTrakr. The record has to show who paid, who has not, and whose money it is.</div></div>
+    <div class="row"><div class="req">Investor money</div><div class="ev"><b>Unity Stash and PayTrakr savings circles.</b> At Unity Stash I worked with the product team to design and test circles, where many people pay in on set dates and each is due a payout. I have since built circles into PayTrakr. The record has to show who paid, who has not, and whose money it is.</div></div>
     <div class="row"><div class="req">Collections</div><div class="ev"><b>Receivables follow up.</b> The sample above will not draft a reminder while that borrower has a payment still being checked.</div></div>
     <div class="row"><div class="req">Payout controls</div><div class="ev"><b>The Aidrr payout engine.</b> It cannot pay the same item twice, and people review each schedule before it is final.</div></div>
   </div>
@@ -276,7 +276,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
 
     <article class="card" id="cash">
       <div class="top"><h3>Cash application automation</h3><span class="role">Workflow design</span></div>
-      <p>A design for matching customer payments to invoices with AI help, based on how the work is done by hand. It is a design, not a live system.</p>
+      <p>A design for matching customer payments to invoices with AI help, based on how the work is done by hand.</p>
       <ul>
         <li><b>Sort first.</b> I worked through real daily bank statements to set the rules that separate card and lockbox payments from the CAD and USD credits that need a remittance</li>
         <li><b>Read the remittance.</b> The workflow pulls out the invoice details so nobody has to type them</li>
@@ -305,21 +305,21 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
     </article>
 
     <article class="card">
-      <div class="top"><h3>Mortgage servicing sample</h3><span class="role">Prototype, made up data</span></div>
-      <p>The tool at the top of this page. I built it with Claude Code to apply what I know from receivables to a mortgage book. This is the note I would hand to the team with it.</p>
+      <div class="top"><h3>Loan payments sample</h3><span class="role">Prototype, made up data</span></div>
+      <p>The tool at the top of this page. I built it with Claude Code to bring my receivables experience to loan payments. This is the note I would hand to the team with it.</p>
       <ul>
         <li><b>What it does.</b> Matches deposits to loans, lists late payments, drafts reminders and works out investor shares</li>
         <li><b>Who owns it.</b> One named person in Accounting and a named backup. Whoever changes the rules does not approve the exceptions</li>
         <li><b>How to check it.</b> Applied, held, unapplied and waiting must add up to the bank total, to the cent</li>
         <li><b>If it fails.</b> Turn automation off. Every deposit then goes to a person and the log keeps running</li>
         <li><b>How it would go live.</b> First on past months with known answers, then beside the current process until the two agree</li>
-        <li><b>What it does not do yet.</b> It treats loans as interest only and uses a sample fee. Real loans need the loan system and the lender’s own rules</li>
+        <li><b>Next step.</b> Connect the loan system and split interest, principal and fees by the lender’s own rules</li>
       </ul>
     </article>
 
     <article class="card">
       <div class="top"><h3>ExamReady</h3><span class="role">Prototype</span></div>
-      <p>An exam practice app for Nigerian students, with a diagnostic test, a weekly study plan and a parent report. Scoring uses written rules with tests, so every result can be explained. It runs in the browser only and is not open to the public.</p>
+      <p>An exam practice app for Nigerian students, with a diagnostic test, a weekly study plan and a parent report. Scoring uses written rules with tests, so every result can be explained.</p>
     </article>
   </div>
  </div>
@@ -333,10 +333,10 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
   </div>
   <div class="ledger">
     <div class="row"><div class="req">AI first process redesign</div><div class="ev">Mapped the path from invoice to payment at Compugen and found where approvals slowed down, which cut delays by about 20 percent. Mapped how members join, pay and get paid at Unity Stash.</div></div>
-    <div class="row"><div class="req">Hands on building and automation</div><div class="ev">The CRM, PayTrakr and the mortgage sample, all built with Claude Code. Slack and email connected to the CRM. Power Automate reminders at Compugen, saving about five hours a week.</div></div>
+    <div class="row"><div class="req">Hands on building and automation</div><div class="ev">The CRM, PayTrakr and the payments sample, all built with Claude Code. Slack and email connected to the CRM. Power Automate reminders at Compugen, saving about five hours a week.</div></div>
     <div class="row"><div class="req">Finance and accounting operations</div><div class="ev">Cash application at Compugen and Mother Parkers. Billing and receivables reconciliation at Flexiti. Accrual and payment checks during system updates.</div></div>
     <div class="row"><div class="req">Reports and dashboards</div><div class="ev">Live operations dashboards in the CRM. Excel templates at Mother Parkers that cut weekly preparation from four hours to two.</div></div>
-    <div class="row"><div class="req">Controls, testing and documentation</div><div class="ev">Approvals, written reasons and audit logs in the CRM, with more than 1,900 automated tests. The mortgage sample has a manual fallback and a plain handover note.</div></div>
+    <div class="row"><div class="req">Controls, testing and documentation</div><div class="ev">Approvals, written reasons and audit logs in the CRM, with more than 1,900 automated tests. The payments sample has a manual fallback and a plain handover note.</div></div>
     <div class="row"><div class="req">Privacy and compliance</div><div class="ev">People in the CRM and PayTrakr reach only the records they are allowed to see, and the database enforces it. For a lender I would design around FSRA and BCFSA rules with your compliance team from the start.</div></div>
     <div class="row"><div class="req">Change and adoption</div><div class="ev">Process guides at Compugen and Majorel. Training sessions for finance users during an ERP rollout at KETT. I still support the people who use the CRM.</div></div>
   </div>
@@ -348,7 +348,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
   <div class="shead">
     <p class="lab">First 90 days</p>
     <h2>How I would start, one team at a time.</h2>
-    <p>This is a starting order from outside the business. I would check it with each team before building anything.</p>
+    <p>A starting order based on time saved and risk, to confirm with each team before I build.</p>
   </div>
   <div class="ledger plan">
     <div class="row"><div class="req">1. Reports built by hand</div><div class="ev"><span class="stat">Time saved <b>high</b></span> <span class="stat">Risk <b>low</b></span><br><b>Automate first.</b> A wrong report can be caught before anyone acts on it, so this is a safe early win.</div></div>
@@ -401,7 +401,7 @@ figure{margin:.9rem 0 0}figure img{display:block;width:100%;border:1px solid var
 <footer class="shell"><p>Tobi Aina. Figures current as of December 2026.</p></footer>
 
 <script>
-// Mortgage operations sample. All money is in whole cents. All data is made up.
+// Loan payments sample. All money is in whole cents. All data is made up.
 const TODAY="2026-12-09",DUE="2026-12-01",PREV_DUE="2026-11-01",FEE_BPS=400;
 const LOANS=[["L-1041","Bennett",241667,0,[["A",6000],["B",4000]]],["L-1042","Rossi",187500,0,[["B",10000]]],["L-1043","Chaudhry",312500,0,[["A",3333],["B",3333],["C",3334]]],["L-1044","Tremblay",205833,0,[["C",10000]]],["L-1045","Okafor",164250,0,[["A",10000]]],["L-1046","Nguyen",278000,0,[["A",5000],["C",5000]]],["L-1047","Marsh",231000,0,[["B",7500],["C",2500]]],["L-1048","Silva",150000,0,[["C",10000]]],["L-1049","Kowalski",262500,0,[["A",2500],["B",7500]]],["L-1050","Grant",198750,0,[["A",10000]]],["L-1051","Haddad",225000,0,[["B",5000],["C",5000]]],["L-1052","Fraser",183333,183333,[["A",10000]]]].map(([id,name,due,prev,own])=>({id,name,due,prev,own}));
 const INVESTORS={A:"Birch Lane Holdings",B:"Northgate Family Trust",C:"R. Delacroix"};
@@ -442,16 +442,16 @@ const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 function late(loans,items,today=TODAY){
   return position(loans,items).rows.filter(r=>r.owing>0).map(r=>({...r,days:days(r.prev?PREV_DUE:DUE,today)})).filter(r=>r.days>0).map(r=>({...r,band:r.days>30?"31 to 60 days":"1 to 30 days"})).sort((a,b)=>b.days-a.days||b.owing-a.owing);
 }
-const draft=r=>`Subject: Payment on mortgage ${r.id}
+const draft=r=>`Subject: Payment on loan ${r.id}
 
 Hello ${r.name},
 
-Our records show ${money(r.owing)} still owing on mortgage ${r.id}. This covers ${r.prev?"the payments due on 1 November and 1 December 2026":r.applied?"the rest of the payment due on 1 December 2026":"the payment due on 1 December 2026"}.
+Our records show ${money(r.owing)} still owing on loan ${r.id}. This covers ${r.prev?"the payments due on 1 November and 1 December 2026":r.applied?"the rest of the payment due on 1 December 2026":"the payment due on 1 December 2026"}.
 
 If you have already paid, please reply with the date and how you sent it so we can trace it. If you are finding it hard to pay, please call us so we can talk about it early.
 
 Thank you,
-Mortgage Servicing`;
+Loan Servicing`;
 // 4. Investor payouts. Only money received and applied is shared out. Leftover cents go to the largest remainders.
 function split(total,own){
   const p=own.map(([k,b])=>({k,c:Math.floor(total*b/10000),r:total*b%10000}));let left=total-add(p,x=>x.c);
